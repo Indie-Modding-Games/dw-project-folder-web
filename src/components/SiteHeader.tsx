@@ -9,9 +9,11 @@ import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { href: '#downloads', key: 'nav.downloads' },
+  { href: '#improvements', key: 'nav.improvements' },
   { href: '#media', key: 'nav.media' },
   { href: '#community', key: 'nav.community' },
   { href: '#donate', key: 'nav.donate' },
+  { href: '#faq', key: 'nav.faq' },
 ]
 
 /** Barra superior fija: marca, anclas y utilidades. */

@@ -6,7 +6,8 @@
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "sync:videos": "node scripts/sync-videos.mjs",
+    "build": "node scripts/sync-videos.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

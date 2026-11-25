@@ -24,7 +24,7 @@
 
 ## 3. Estructura de la página (secciones)
 
-**Orden de implementación (v3, 2026-11-05):** Hero —que fusiona el "Qué es": badge de beta, features y tech chips— → **Descargas** → Media → Comunidad → Donaciones → Footer. El resumen como sección independiente desaparece; el nav solo ancla secciones reales.
+**Orden de implementación (v3, 2026-11-05; actualizado 2026-11-25):** Hero —que fusiona el "Qué es": badge de beta, features y tech chips— → **Descargas** → **Mejoras y cambios** → Media → Comunidad → Donaciones → FAQ → Footer. El resumen como sección independiente desaparece; el nav solo ancla secciones reales.
 
 ### 3.1 Hero
 - Nombre/logo del proyecto (ver §8: decisión pendiente del nombre público).
@@ -68,7 +68,7 @@ Elementos de cada tarjeta:
 - **Vídeo principal embebido** (último devlog o tráiler) con lazy-load (`lite-youtube` o iframe con `loading="lazy"`).
 - Grid de 2–4 clips debajo (gameplay, comparaciones original vs port, etc.).
 - Botón **Suscríbete al canal**.
-- Alternativa simple: un JSON local con los IDs de vídeo para que añadir contenido no requiera recompensar componentes.
+- ✅ Implementado (2026-11-25): los vídeos se sincronizan automáticamente desde el feed Atom público del canal (`scripts/sync-videos.mjs`, sin API key) en `src/content/channelVideos.generated.ts`. El workflow de Pages hace un deploy diario para publicar los últimos uploads sin tocar el código; si el feed falla, se conserva el último snapshot o se usa la lista de reserva en `content/videos.ts`.
 
 ### 3.5 Capturas / Galería
 - 4–6 screenshots del juego en beta + (opcional) comparativa lado a lado PS1 vs port.
@@ -99,7 +99,7 @@ Elementos de cada tarjeta:
 | Tema | Decisión propuesta |
 |---|---|
 | i18n | `useI18n` propio y tipado en `src/i18n/` (cero dependencias). **5 idiomas activos: ES, EN, PT, JA, ZH** — todos los catálogos comparten el tipo `Catalog`, así una clave nueva sin traducir rompe el build. Detección: localStorage → idioma del navegador → ES. Selector en header. Migrar a `react-i18next` solo si la escala lo pide. URLs por idioma (`/es/`…) para SEO: pendiente fase 2. |
-| SEO | Metadatos, OG image con screenshot, `hreflang`, sitemap. Si el SEO se vuelve crítico, evaluar migrar la home a SSG (Astro) más adelante; por ahora SPA con prerender de index basta. |
+| SEO | Metadatos con la keyword `Digimon Project Folder` (title, description, OG/Twitter), H1 con keyword, FAQ visible + `FAQPage` JSON-LD, `WebSite`/`SoftwareApplication` JSON-LD, `noscript` con contenido, sitemap y `agents.txt`. Pendiente: `hreflang` con URLs por idioma y, si el SEO se vuelve crítico, migrar la home a SSG (Astro). |
 | Analítica | Simple y respetuosa (plausible/self-hosted o GA4) — eventos: clics de descarga, play de vídeo, clic de donación. |
 | Modo oscuro | Sí, con toggle; estética "retro-moderna" (ver §7). |
 | Build | Un solo repo (este `dw-project-folder-web`, React 19 + Vite 8 + TS). Desplegar en GitHub Pages o Cloudflare Pages con CI. |
@@ -137,7 +137,7 @@ ZH, widget de Discord en vivo, sección de prensa/clips de creadores, métricas 
 ## 8. Decisiones abiertas (bloqueantes para el diseño)
 
 1. **Nombre público del proyecto:** ✅ decidido (2026-11-05): la landing usa **Project Folder** como nombre del proyecto; **dwe** se menciona como el motor. El copy habla de "un clásico de PlayStation (1999)" sin nombrar el título registrado.
-2. **Uso del nombre/marcas "Digimon World" en el copy:** ✅ decisión (2026-11-05): se habla de "un clásico de crianza de criaturas de PlayStation (1999)" sin nombrar el título registrado en el copy principal. Valorar si los meta tags/SEO pueden ser más explícitos (tarea del equipo legal).
+2. **Uso del nombre/marcas "Digimon World" en el copy:** ✅ decisión (2026-11-05): se habla de "un clásico de crianza de criaturas de PlayStation (1999)" sin nombrar el título registrado en el copy principal. ✅ actualización (2026-11-25): para SEO se usa "Digimon Project Folder" de forma **nominativa** en title/meta/H1/FAQ/JSON-LD, siempre acompañado del disclaimer de proyecto fan independiente y no afiliado. Cualquier cambio de estrategia de marca debe revisarse con legal.
 3. **Hosting de descargas:** ver §3.3 (recomendación: GitHub Releases).
 4. **Versión Windows:** ✅ resuelto (2026-11-05): la beta de Windows **ya está disponible** junto a la de Linux. Fijan datos finos (URL directa, tamaño y SHA-256) en `content/downloads.ts` al publicar la release.
 5. **Dominio de la landing** (GitHub Pages con subdominio vs dominio propio).

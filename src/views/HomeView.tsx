@@ -1,8 +1,10 @@
 import { HeroSection } from '../sections/HeroSection'
 import { DownloadsSection } from '../sections/DownloadsSection'
+import { ImprovementsSection } from '../sections/ImprovementsSection'
 import { MediaSection } from '../sections/MediaSection'
 import { CommunitySection } from '../sections/CommunitySection'
 import { DonateSection } from '../sections/DonateSection'
+import { FaqSection } from '../sections/FaqSection'
 import { SiteFooter } from '../sections/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
 
@@ -15,9 +17,11 @@ export function HomeView() {
       <main>
         <HeroSection />
         <DownloadsSection />
+        <ImprovementsSection />
         <MediaSection />
         <CommunitySection />
         <DonateSection />
+        <FaqSection />
       </main>
       <SiteFooter />
     </>

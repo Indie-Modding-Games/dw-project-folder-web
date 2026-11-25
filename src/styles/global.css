@@ -716,7 +716,10 @@ a.icon-btn,
   box-shadow: 0 14px 38px rgba(3, 8, 16, 0.45);
 }
 
+/* El tagline vive dentro del h1 (junito al logo) para que la keyword
+   también sea texto de encabezado, no solo texto de imagen. */
 .hero-sub {
+  display: block;
   margin: -10px 0 0;
   font-size: clamp(1.1rem, 2.6vw, 1.45rem);
   font-weight: 700;
@@ -910,6 +913,79 @@ a.icon-btn,
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ---------- Mejoras / cambios ---------- */
+
+.feature-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.feature-list li svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.faq-item {
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: '\2212';
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.faq-item p {
+  margin: 12px 0 0;
   color: var(--muted);
 }
 

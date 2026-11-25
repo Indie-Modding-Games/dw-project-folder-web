@@ -1,0 +1,25 @@
+/** Generado por scripts/sync-videos.mjs desde el canal de YouTube. No editar a mano. */
+export interface ChannelVideo {
+  id: string
+  title: string
+  publishedAt: string
+}
+
+/** Últimos vídeos públicos del canal (más recientes primero). */
+export const channelVideos: ChannelVideo[] = [
+  {
+    "id": "eDwJFQQCxIA",
+    "title": "Modifique el minijuego de Monochromon y aun asi seguia perdiendo.",
+    "publishedAt": "2026-11-23T00:32:16+00:00"
+  },
+  {
+    "id": "QtiojuiHawQ",
+    "title": "Digimon World Project Folder: Primer versión estable Gameplay",
+    "publishedAt": "2026-11-15T13:45:30+00:00"
+  },
+  {
+    "id": "E-UZVcreybA",
+    "title": "Digimon World para PC: instala el nuevo port | Project Folder.",
+    "publishedAt": "2026-11-11T16:32:01+00:00"
+  }
+]

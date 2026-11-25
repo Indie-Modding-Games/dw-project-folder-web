@@ -45,8 +45,8 @@ export function HeroSection() {
           <div className="hero-copy">
             <h1 className="hero-title">
               <img className="hero-logo" src={heroLogo} alt={t('hero.logoAlt')} width={920} height={613} />
+              <span className="hero-sub">{t('hero.title')}</span>
             </h1>
-            <p className="hero-sub">{t('hero.title')}</p>
             <p className="hero-lead">{t('hero.lead')}</p>
             <div className="hero-ctas">
               <Button href="#downloads" icon="download">

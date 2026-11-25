@@ -7,28 +7,123 @@
     <link rel="canonical" href="https://indie-modding-games.github.io/dw-project-folder-web/" />
     <link rel="alternate" type="text/plain" href="/agents.txt" title="AI agent notes" />
     <meta name="theme-color" content="#0b0e13" />
+    <title>Digimon Project Folder — port nativo de PC | dwe</title>
     <meta
       name="description"
-      content="Project Folder — reconstrucción nativa para PC de un clásico de PlayStation (1999). Launcher actualizable gratis para Linux y Windows con el motor dwe; tú pones el disco."
+      content="Digimon Project Folder: port nativo de PC del clásico de 1999 con el motor dwe. Launcher gratis para Linux, macOS y Windows; trae tu copia."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Project Folder — port nativo de PC, no un emulador" />
+    <meta property="og:site_name" content="Digimon Project Folder · dwe" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Digimon Project Folder — port nativo de PC (beta)" />
     <meta
       property="og:description"
-      content="El clásico de PlayStation de 1999, reconstruido con el motor propio dwe. Launcher gratis con autoactualización; necesitas tu copia del juego."
+      content="Proyecto fan independiente: reconstrucción nativa del clásico de PlayStation de 1999 sobre el motor dwe. Launcher gratis; necesitas tu copia del juego."
     />
     <meta property="og:url" content="https://indie-modding-games.github.io/dw-project-folder-web/" />
     <meta property="og:image" content="https://indie-modding-games.github.io/dw-project-folder-web/banner.jpg" />
     <meta property="og:image:width" content="1920" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Digimon World Project Folder — port nativo de PC" />
+    <meta property="og:image:alt" content="Digimon Project Folder — port nativo de PC" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Digimon Project Folder — port nativo de PC (beta)" />
+    <meta
+      name="twitter:description"
+      content="Port nativo del clásico de 1999 con el motor dwe. Launcher gratis para Linux, macOS y Windows; proyecto fan no afiliado."
+    />
     <meta name="twitter:image" content="https://indie-modding-games.github.io/dw-project-folder-web/banner.jpg" />
-    <meta name="twitter:image:alt" content="Digimon World Project Folder — port nativo de PC" />
-    <title>Project Folder — port nativo de PC · beta</title>
+    <meta name="twitter:image:alt" content="Digimon Project Folder — port nativo de PC" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://indie-modding-games.github.io/dw-project-folder-web/#website",
+            "url": "https://indie-modding-games.github.io/dw-project-folder-web/",
+            "name": "Digimon Project Folder",
+            "alternateName": ["Digimon World Project Folder", "Project Folder"],
+            "inLanguage": ["es", "en", "pt", "ja", "zh", "id", "ko"],
+            "description": "Proyecto fan independiente y no comercial: port nativo de PC del clásico de PlayStation de 1999 construido con el motor dwe."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://indie-modding-games.github.io/dw-project-folder-web/#launcher",
+            "name": "Digimon Project Folder Launcher",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Linux, macOS, Windows",
+            "url": "https://indie-modding-games.github.io/dw-project-folder-web/",
+            "downloadUrl": "https://github.com/indie-modding-games/dw-engine/releases",
+            "description": "Launcher gratuito y con autoactualización que instala las builds del motor dwe. No incluye ni distribuye contenido del juego original.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://indie-modding-games.github.io/dw-project-folder-web/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué es Digimon Project Folder?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Un proyecto fan independiente y sin fines de lucro que reconstruye de forma nativa para PC el clásico de PlayStation de 1999 con el motor propio dwe. Es una beta temprana: no es un emulador ni un producto oficial."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Es un emulador?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. El motor dwe está escrito en C++26 con Vulkan 1.3 y SDL3. Necesitas una imagen de tu propia copia del juego; el motor extrae el contenido en local y aquí no se distribuye nada del juego."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Necesito una copia del juego original?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Debes aportar una imagen de tu propia copia (versión norteamericana). Esta web no aloja ni distribuye ningún contenido del juego."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Dónde descargo el launcher?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "El launcher es gratis, se autoactualiza y está disponible para Linux, macOS y Windows en GitHub Releases. El proyecto no está afiliado a los titulares originales."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: sans-serif; line-height: 1.6">
+        <h1>Digimon Project Folder — port nativo de PC</h1>
+        <p>
+          Digimon Project Folder (también conocido como Digimon World Project Folder) es un proyecto fan
+          independiente y sin fines de lucro: una reconstrucción nativa para PC del clásico de PlayStation de
+          1999 sobre el motor propio dwe. Es una beta temprana, no un emulador ni un producto oficial.
+        </p>
+        <p>
+          El launcher es gratis y se autoactualiza en Linux, macOS y Windows; necesitas una imagen de tu propia
+          copia del juego. No se aloja ni distribuye contenido del juego.
+        </p>
+        <ul>
+          <li><a href="https://github.com/indie-modding-games/dw-engine/releases">Descargar el launcher</a></li>
+          <li><a href="https://indie-modding-games.github.io/dw-engine/">Documentación técnica</a></li>
+          <li><a href="https://discord.gg/CzYCB4MgZ">Comunidad en Discord</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
