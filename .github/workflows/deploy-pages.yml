@@ -30,7 +30,9 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build # tsc -b && vite build
+      - run: pnpm build # sync feeds + tsc -b + vite build + prerender por idioma
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # solo lectura: releases del motor sin límite anónimo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

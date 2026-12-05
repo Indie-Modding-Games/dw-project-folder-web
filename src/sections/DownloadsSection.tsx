@@ -10,34 +10,32 @@ import { SectionTitle } from '../ui/SectionTitle'
 
 interface CardData {
   release: PlatformRelease
+  versionLabel: string
   options: ResolvedFormat[]
 }
 
 /**
  * Windows, macOS y Linux se renderizan desde el mismo dato: ningún `if` de SO aquí.
- * El enlace real, el nombre y el tamaño salen del último release de GitHub (la API).
- * Una plataforma puede ofrecer varias opciones (AppImage, .deb, .dmg, .pkg, .exe…).
+ * El enlace real, el nombre, el tamaño y el SHA-256 salen del último release (snapshot del
+ * build refrescado con la API). Una plataforma puede ofrecer varias opciones.
  */
 export function DownloadsSection() {
   const { t } = useI18n()
-  const { loading, error, byPlatform, releaseUrl } = useLatestRelease()
+  const { resolved, byPlatform, releaseUrl } = useLatestRelease()
 
-  const data = useMemo<CardData[]>(() => {
-    return releases.map((def) => {
-      const res = byPlatform[def.id]
-      const options = res?.formats ?? []
-      if (res && options.length > 0) {
-        // Resolución confirmada con al menos un formato: versión del tag + "available".
-        return { release: { ...def, versionLabel: res.versionLabel, status: 'available' }, options }
-      }
-      if (!loading && !error) {
-        // API cargada y sin ninguna opción para esta plataforma → "en camino".
-        return { release: { ...def, status: 'coming-soon' }, options }
-      }
-      // Cargando o sin API: conserva el enlace de reserva (página de releases).
-      return { release: def, options }
-    })
-  }, [byPlatform, loading, error])
+  const data = useMemo<CardData[]>(
+    () =>
+      releases.map((def) => {
+        const res = byPlatform[def.id]
+        if (!resolved || !res) {
+          // Sin datos del release: enlace de reserva a la página de releases.
+          return { release: def, versionLabel: t('ui.latestRelease'), options: [] }
+        }
+        const status = res.formats.length > 0 ? 'available' : 'coming-soon'
+        return { release: { ...def, status }, versionLabel: res.versionLabel, options: res.formats }
+      }),
+    [byPlatform, resolved, t],
+  )
 
   // Enlace directo a la prerelease más reciente (o a la lista de releases si falla).
   const prereleaseUrl = releaseUrl ?? links.releases
@@ -51,18 +49,20 @@ export function DownloadsSection() {
           title={t('downloads.title')}
           subtitle={t('downloads.subtitle')}
         />
-        <div className="grid grid-2 grid-sm">
-          {data.map(({ release, options }) => (
-            <DownloadPlatformCard key={release.id} release={release} options={options} />
+        <div className="grid grid-3 downloads-grid">
+          {data.map(({ release, versionLabel, options }) => (
+            <DownloadPlatformCard key={release.id} release={release} versionLabel={versionLabel} options={options} />
           ))}
         </div>
-        <p className="downloads-prereleases">
+        <div className="downloads-prereleases">
+          <p>
+            <Icon name="bug" size={16} />
+            <span>{t('downloads.prereleasesHint')}</span>
+          </p>
           <Button href={prereleaseUrl} external variant="ghost" icon="github">
             {t('downloads.viewPrereleases')}
           </Button>
-          <Icon name="bug" size={15} />
-          <span>{t('downloads.prereleasesHint')}</span>
-        </p>
+        </div>
         <p className="section-note">
           <Icon name="book" size={16} />
           <span>{t('downloads.note')}</span>

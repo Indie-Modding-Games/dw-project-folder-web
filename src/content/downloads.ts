@@ -26,9 +26,6 @@ export interface PlatformRelease {
   /** URL de reserva (página de releases) mientras la API resuelve o si falla. */
   url: string
   fileName: string
-  versionLabel: string
-  sizeLabel: string
-  sha256: string
   /** Opciones de descarga que esta plataforma intenta ofrecer desde la API. */
   formats: DownloadFormat[]
   /** Clave del catálogo con la lista de requisitos (tArr). */
@@ -45,9 +42,6 @@ export const releases: PlatformRelease[] = [
     status: 'available',
     url: links.releases,
     fileName: 'dwe-launcher …amd64.AppImage',
-    versionLabel: 'último release',
-    sizeLabel: '~80 MB',
-    sha256: '',
     // Dos instaladores de launcher reales hoy: AppImage portable y paquete .deb.
     formats: [
       { label: 'AppImage', patterns: ['\\.AppImage$'] },
@@ -63,9 +57,6 @@ export const releases: PlatformRelease[] = [
     status: 'available',
     url: links.releases,
     fileName: 'dwe-launcher …universal.dmg',
-    versionLabel: 'último release',
-    sizeLabel: '~9 MB',
-    sha256: '',
     // .dmg universal hoy; .pkg se muestra automáticamente cuando la CI lo publique;
     // el bundle .app empaquetado en tar.gz como opción avanzada.
     formats: [
@@ -83,9 +74,6 @@ export const releases: PlatformRelease[] = [
     status: 'available',
     url: links.releases,
     fileName: 'dwe-launcher …x64-setup.exe',
-    versionLabel: 'último release',
-    sizeLabel: '~6 MB',
-    sha256: '',
     // Instalador .exe del launcher; .zip portable como segunda opción si se publica.
     formats: [
       { label: 'Installer .exe', patterns: ['-setup\\.exe$', '\\.exe$'] },

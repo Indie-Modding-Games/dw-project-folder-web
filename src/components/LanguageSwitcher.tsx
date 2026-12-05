@@ -15,13 +15,13 @@ const NAMES: Record<Lang, string> = {
 
 /** Selector de idioma compacto: globo + dropdown nativo accesible. */
 export function LanguageSwitcher() {
-  const { lang, setLang } = useI18n()
+  const { lang, setLang, t } = useI18n()
   return (
     <label className="switcher lang-switcher">
       <Icon name="globe" size={16} />
       <select
         className="lang-select"
-        aria-label="idioma"
+        aria-label={t('ui.language')}
         value={lang}
         onChange={(e) => setLang(e.target.value as Lang)}
       >

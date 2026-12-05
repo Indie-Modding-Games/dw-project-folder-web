@@ -6,7 +6,19 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  overflow-x: clip;
+  scroll-padding-top: 76px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 body {
@@ -16,6 +28,7 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 img,
@@ -30,6 +43,8 @@ a {
 h1, h2, h3 {
   line-height: 1.2;
   margin: 0 0 0.4em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .mono {
@@ -78,13 +93,14 @@ h1, h2, h3 {
 .brand-name {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 @media (max-width: 600px) {
   .brand-name {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 }
 
@@ -107,8 +123,32 @@ h1, h2, h3 {
     display: none;
   }
 
+  .brand {
+    gap: 8px;
+  }
+
   .brand-name {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+  }
+
+  .header-row {
+    gap: 8px;
+  }
+
+  .header-utils {
+    gap: 5px;
+  }
+
+  .switcher {
+    padding: 3px 6px;
+  }
+}
+
+/* El estado del roadmap baja a su propia línea en móvil. */
+@media (max-width: 600px) {
+  .hero-roadmap {
+    margin-left: 0;
+    flex-basis: 100%;
   }
 }
 
@@ -119,16 +159,31 @@ h1, h2, h3 {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.12s ease, background-color 0.12s ease;
 }
 
 .nav-link:hover {
   color: var(--text);
   background: var(--bg-elev);
+}
+
+.nav-link.is-active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.nav-link svg {
+  opacity: 0.6;
 }
 
 .header-utils {
@@ -180,6 +235,7 @@ h1, h2, h3 {
   border: 0;
   padding: 3px 16px 3px 2px;
   cursor: pointer;
+  field-sizing: content; /* ancho del idioma elegido, no del más largo */
 }
 
 /* La lista desplegable nativa toma nuestros colores (Chrome/Edge/Firefox). */
@@ -215,12 +271,73 @@ a.icon-btn,
   color: var(--text);
 }
 
-/* El nav de anclas caben en el header solo por encima de ~900px;
-   por debajo se oculta (el hero y el footer cubren la navegación). */
-@media (max-width: 900px) {
+.menu-btn {
+  display: none;
+}
+
+/* Por debajo de ~980px el nav de anclas pasa a un panel desplegable bajo el header. */
+@media (max-width: 980px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .header-utils {
+    margin-left: auto;
+  }
+
   .site-nav {
     display: none;
   }
+
+  .site-header.is-open .site-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 10px 16px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .site-header.is-open .nav-link {
+    padding: 11px 12px;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Aviso de idioma ---------- */
+
+.lang-hint {
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  font-size: 0.9rem;
+}
+
+.lang-hint-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-height: 46px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  color: var(--text);
+}
+
+.lang-hint-row > svg {
+  color: var(--accent);
+}
+
+.lang-hint-close {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
 }
 
 /* ---------- Botones / badges / chips ---------- */
@@ -264,6 +381,20 @@ a.icon-btn,
   border-color: var(--line);
 }
 
+/* Solo icono a la vista; el texto queda para lectores de pantalla. */
+.btn-icon-only {
+  padding-inline: 14px;
+}
+
+.btn-icon-only span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .btn-sm {
   padding: 7px 14px;
   font-size: 0.85rem;
@@ -278,6 +409,7 @@ a.icon-btn,
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .badge-success {
@@ -321,16 +453,22 @@ a.icon-btn,
 /* ---------- Secciones ---------- */
 
 .section {
-  padding: 84px 0;
+  padding: 88px 0;
   border-top: 1px solid var(--line);
 }
 
+/* Bandas alternas: separan secciones sin cambiar el tono oscuro del sitio. */
+main > .section:nth-child(even) {
+  background: var(--bg-alt);
+}
+
 .section-title {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .section-title h2 {
-  font-size: 2rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  font-weight: 800;
 }
 
 .eyebrow {
@@ -406,10 +544,18 @@ a.icon-btn,
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 22px;
+  padding: 24px;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.download-card:hover,
+.community-card:hover,
+.donate-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: var(--shadow);
 }
 
 .card-eyebrow {
@@ -535,24 +681,61 @@ a.icon-btn,
   margin-bottom: 3px;
 }
 
-/* Fila con el enlace directo a prereleases bajo la rejilla de descargas. */
+/* Botones del pie: el formato principal ocupa la fila, los alternativos se reparten la siguiente. */
+.download-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.download-card .card-body .reqs-label {
+  margin-top: 4px;
+}
+
+.download-card .card-body .reqs-list {
+  margin-top: -6px;
+}
+
+.download-card .card-footer {
+  padding-top: 6px;
+}
+
+.download-card .card-footer .btn {
+  flex: 1 1 auto;
+}
+
+.download-card .card-footer .btn-primary {
+  flex-basis: 100%;
+}
+
+/* Franja con el enlace directo a prereleases bajo la rejilla de descargas. */
 .downloads-prereleases {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.downloads-prereleases p {
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
-  margin-top: 22px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 70ch;
 }
 
 .downloads-prereleases svg {
   flex-shrink: 0;
-  color: var(--muted);
-}
-
-.downloads-prereleases span {
-  color: var(--muted);
-  font-size: 0.9rem;
+  margin-top: 3px;
+  color: var(--warn);
 }
 
 /* ---------- Hero ---------- */
@@ -705,6 +888,7 @@ a.icon-btn,
 .hero-title {
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 800;
+  margin: 0;
 }
 
 .hero-logo {
@@ -720,7 +904,7 @@ a.icon-btn,
    también sea texto de encabezado, no solo texto de imagen. */
 .hero-sub {
   display: block;
-  margin: -10px 0 0;
+  margin: 18px 0 0;
   font-size: clamp(1.1rem, 2.6vw, 1.45rem);
   font-weight: 700;
   opacity: 0.92;
@@ -933,6 +1117,34 @@ a.icon-btn,
   font-size: 0.95rem;
 }
 
+.feature-list-2col {
+  column-gap: 28px;
+}
+
+@media (min-width: 640px) {
+  .feature-list-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.improvements-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .improvements-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.changes-card {
+  border-color: color-mix(in srgb, var(--warn) 30%, var(--line));
+}
+
+.changes-card .feature-list li svg {
+  color: var(--warn);
+}
+
 .feature-list li svg {
   flex-shrink: 0;
   margin-top: 4px;
@@ -944,11 +1156,27 @@ a.icon-btn,
 .faq-list {
   display: grid;
   gap: 12px;
-  max-width: 900px;
+}
+
+/* En escritorio el título queda fijo a la izquierda y las preguntas a la derecha. */
+@media (min-width: 960px) {
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .faq-layout .section-title {
+    position: sticky;
+    top: 100px;
+    margin-bottom: 0;
+  }
 }
 
 .faq-item {
-  padding: 14px 20px;
+  padding: 16px 20px;
+  transition: border-color 0.15s ease;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-elev);
@@ -973,6 +1201,10 @@ a.icon-btn,
   color: var(--accent);
   font-size: 1.3rem;
   line-height: 1;
+}
+
+.faq-item[open] {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
 }
 
 .faq-item[open] summary::after {

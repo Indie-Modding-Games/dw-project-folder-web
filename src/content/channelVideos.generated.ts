@@ -8,6 +8,11 @@ export interface ChannelVideo {
 /** Últimos vídeos públicos del canal (más recientes primero). */
 export const channelVideos: ChannelVideo[] = [
   {
+    "id": "fcmRCYy_oJg",
+    "title": "Digimon World Project Folder Multiplayer co-op online testeo de bugs",
+    "publishedAt": "2026-11-26T01:34:58+00:00"
+  },
+  {
     "id": "eDwJFQQCxIA",
     "title": "Modifique el minijuego de Monochromon y aun asi seguia perdiendo.",
     "publishedAt": "2026-11-23T00:32:16+00:00"

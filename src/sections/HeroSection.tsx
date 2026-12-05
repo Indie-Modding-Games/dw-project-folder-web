@@ -44,7 +44,7 @@ export function HeroSection() {
         <div className="hero-grid">
           <div className="hero-copy">
             <h1 className="hero-title">
-              <img className="hero-logo" src={heroLogo} alt={t('hero.logoAlt')} width={920} height={613} />
+              <img className="hero-logo" src={heroLogo} alt={t('hero.logoAlt')} width={920} height={613} fetchPriority="high" />
               <span className="hero-sub">{t('hero.title')}</span>
             </h1>
             <p className="hero-lead">{t('hero.lead')}</p>
@@ -55,7 +55,7 @@ export function HeroSection() {
               <Button href={links.youtube} external variant="ghost" icon="youtube">
                 {t('hero.ctaWatch')}
               </Button>
-              <Button href={links.github} external variant="ghost" icon="github">
+              <Button href={links.github} external variant="ghost" icon="github" className="btn-icon-only">
                 {t('nav.github')}
               </Button>
             </div>

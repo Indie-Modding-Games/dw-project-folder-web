@@ -9,7 +9,9 @@ import { KeyValue } from '../ui/KeyValue'
 
 export interface DownloadPlatformCardProps {
   release: PlatformRelease
-  /** Opciones resueltas desde la API; vacío → botón único de reserva o deshabilitado. */
+  /** Tag del release, o «último release» mientras no hay datos. */
+  versionLabel: string
+  /** Opciones resueltas del release; vacío → botón único de reserva o deshabilitado. */
   options: ResolvedFormat[]
 }
 
@@ -18,7 +20,7 @@ export interface DownloadPlatformCardProps {
  * el estado y las opciones (AppImage, .deb, .dmg, .pkg…) llegan como props, no hay
  * ningún `if` con el nombre del SO (LSP). Una plataforma puede ofrecer varias descargas.
  */
-export function DownloadPlatformCard({ release, options }: DownloadPlatformCardProps) {
+export function DownloadPlatformCard({ release, versionLabel, options }: DownloadPlatformCardProps) {
   const { t, tArr } = useI18n()
   const available = release.status === 'available'
   const primary = options[0]
@@ -29,8 +31,8 @@ export function DownloadPlatformCard({ release, options }: DownloadPlatformCardP
   if (available && options.length > 0) {
     footer = (
       <>
-        {options.map((opt) => (
-          <Button key={opt.url} href={opt.url} external icon="download">
+        {options.map((opt, i) => (
+          <Button key={opt.url} href={opt.url} external icon="download" variant={i === 0 ? 'primary' : 'ghost'}>
             {opt.label} · {opt.sizeLabel}
           </Button>
         ))}
@@ -67,26 +69,19 @@ export function DownloadPlatformCard({ release, options }: DownloadPlatformCardP
       footer={footer}
     >
       <div className="kv-list">
-        <KeyValue label={t('downloads.version')} value={release.versionLabel} />
-        <KeyValue
-          label={t('downloads.formats')}
-          value={
-            options.length > 0
-              ? options.map((o) => o.label).join(' · ')
-              : t('downloads.pending')
-          }
-        />
-        {release.sha256 ? (
+        <KeyValue label={t('downloads.version')} value={versionLabel} />
+        {options.length > 0 ? (
+          <KeyValue label={t('downloads.formats')} value={options.map((o) => o.label).join(' · ')} />
+        ) : null}
+        {primary?.sha256 ? (
           <KeyValue
             label={t('downloads.sha')}
-            value={`${release.sha256.slice(0, 16)}…`}
-            copyText={release.sha256}
+            value={`${primary.sha256.slice(0, 12)}…`}
+            copyText={primary.sha256}
             copyLabel={t('downloads.sha')}
             copiedLabel={t('downloads.copied')}
           />
-        ) : (
-          <KeyValue label={t('downloads.sha')} value={t('downloads.pending')} />
-        )}
+        ) : null}
       </div>
       <p className="card-text">{t(release.howtoKey)}</p>
       <p className="reqs-label">{t('downloads.requirements')}</p>
