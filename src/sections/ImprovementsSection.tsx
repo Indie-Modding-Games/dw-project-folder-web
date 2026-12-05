@@ -10,9 +10,9 @@ const IMPROVEMENTS = [
 
 const CHANGES = ['improvements.c1', 'improvements.c2', 'improvements.c3', 'improvements.c4'] as const
 
-function FeatureList({ keys, t }: { keys: readonly string[]; t: (key: string) => string }) {
+function FeatureList({ keys, t, columns = 1 }: { keys: readonly string[]; t: (key: string) => string; columns?: 1 | 2 }) {
   return (
-    <ul className="feature-list">
+    <ul className={`feature-list${columns === 2 ? ' feature-list-2col' : ''}`}>
       {keys.map((key) => (
         <li key={key}>
           <Icon name="check" size={17} />
@@ -35,11 +35,11 @@ export function ImprovementsSection() {
           title={t('improvements.title')}
           subtitle={t('improvements.subtitle')}
         />
-        <div className="grid grid-2">
+        <div className="grid improvements-grid">
           <Card title={t('improvements.improvementsTitle')}>
-            <FeatureList keys={IMPROVEMENTS} t={t} />
+            <FeatureList keys={IMPROVEMENTS} t={t} columns={2} />
           </Card>
-          <Card title={t('improvements.changesTitle')}>
+          <Card className="changes-card" title={t('improvements.changesTitle')}>
             <FeatureList keys={CHANGES} t={t} />
           </Card>
         </div>

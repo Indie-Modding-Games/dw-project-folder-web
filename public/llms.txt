@@ -19,7 +19,8 @@ https://indie-modding-games.github.io/dw-project-folder-web/
 - Homepage: https://indie-modding-games.github.io/dw-project-folder-web/
 - Engine repository: https://github.com/Indie-Modding-Games/dw-engine
 - Engine documentation: https://indie-modding-games.github.io/dw-engine/
-- Releases (launcher builds): https://github.com/Indie-Modding-Games/dw-engine/releases/latest
+- Releases (launcher builds): https://github.com/Indie-Modding-Games/dw-engine/releases
+- Site in other languages: /en/, /pt/, /ja/, /zh/, /id/, /ko/ under the homepage (Spanish is the root)
 - Discord: https://discord.gg/CzYCB4MgZ
 - YouTube: https://www.youtube.com/@DigimonWorldProjectFolder
 - Ko-fi: https://ko-fi.com/indiemoddinggames
@@ -27,16 +28,17 @@ https://indie-modding-games.github.io/dw-project-folder-web/
 
 ## Key facts
 
-- What is distributable today: a free, self-updating launcher for Linux
-  and Windows. It installs builds of the dwe engine. The game itself is
+- What is distributable today: a free, self-updating launcher for Linux,
+  macOS and Windows. It installs builds of the dwe engine. The game itself is
   never distributed.
 - BYOD model: users must provide an image of their own copy of the
   original game (North American release). The engine reads it once and
   extracts the content locally.
 - Engine stack: C++26, Vulkan 1.3, SDL3, Slang, Lua, EnTT, RmlUi, KTX2,
   Opus, CMake, vcpkg.
-- Status: early beta. Roadmap: phases 0-2 complete, phase 3 (playable
-  core) in progress, phase 4 (content and modes) pending.
+- Status: early beta. Roadmap: phases 0-4 complete (phase 4, the whole
+  original game playable from title to credits, closed on 2026-11-17);
+  phase 5 (mods, modes and improvements) in progress.
 - Modding: rules, UI and worlds are editable via YAML, Lua and RML.
 - The homepage video grid mirrors the latest uploads of the official
   YouTube channel automatically (public Atom feed, no API key).
@@ -47,8 +49,9 @@ https://indie-modding-games.github.io/dw-project-folder-web/
   Vandemon/Panjyamon. Listed changes: online versus, co-op multiplayer,
   rebalanced Monochromon minigame, and cosmetic weather/seasons. Some may
   still be in development during the early beta.
-- Site languages: Spanish (default), English, Portuguese, Japanese,
-  Chinese, Indonesian, Korean.
+- Site languages: Spanish (default, at the root), English, Portuguese,
+  Japanese, Chinese, Indonesian, Korean; each one is its own prerendered
+  page linked with hreflang.
 - Legal: independent, non-commercial fan project. Not affiliated with,
   sponsored or endorsed by the original rights holders. All trademarks
   belong to their respective owners. No game content is hosted or

@@ -31,7 +31,7 @@ export function MediaSection() {
           <div className="video-thumbs grid grid-4">
             {videos.map((video) => (
               <VideoThumb
-                key={video.titleKey}
+                key={video.id || video.titleKey}
                 video={video}
                 title={titleFor(video)}
                 active={video.id === currentId}

@@ -15,11 +15,13 @@
   --warn: #f0a832;     /* ámbar */
   --warn-ink: #241706;
   --code-bg: #0a0d12;
+  --bg-alt: #0e121a;    /* bandas alternas entre secciones */
+  --shadow: 0 18px 40px rgba(3, 8, 16, 0.38);
   --radius: 12px;
   --radius-sm: 8px;
-  --maxw: 1080px;
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+  --maxw: 1200px;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
 }
 
 [data-theme="light"] {
@@ -35,4 +37,6 @@
   --warn: #b57314;
   --warn-ink: #ffffff;
   --code-bg: #10151d;
+  --bg-alt: #edf1f6;
+  --shadow: 0 14px 32px rgba(23, 32, 44, 0.1);
 }

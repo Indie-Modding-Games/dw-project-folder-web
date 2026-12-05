@@ -1,10 +1,21 @@
-import { createContext, useContext } from 'react'
-import type { I18n } from './types'
+import { useMemo } from 'react'
+import { usePrefs } from '../state/prefs'
+import { catalogs, lookup, translate, type I18n } from './types'
 
-export const LangContext = createContext<I18n | null>(null)
-
+/** Textos del idioma activo; el idioma vive en el store de preferencias. */
 export function useI18n(): I18n {
-  const ctx = useContext(LangContext)
-  if (!ctx) throw new Error('useI18n debe usarse dentro de <LangProvider>')
-  return ctx
+  const lang = usePrefs((s) => s.lang)
+  const setLang = usePrefs((s) => s.setLang)
+  return useMemo<I18n>(
+    () => ({
+      lang,
+      setLang,
+      t: (key) => translate(lang, key),
+      tArr: (key) => {
+        const v = lookup(catalogs[lang], key)
+        return Array.isArray(v) ? v.map(String) : []
+      },
+    }),
+    [lang, setLang],
+  )
 }
