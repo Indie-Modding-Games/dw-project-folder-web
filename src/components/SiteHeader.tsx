@@ -5,7 +5,6 @@ import { project } from '../content/project'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useI18n } from '../i18n/context'
 import { useUi } from '../state/ui'
-import { Badge } from '../ui/Badge'
 import { Icon } from '../ui/Icon'
 import { LangHint } from './LangHint'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -44,7 +43,6 @@ export function SiteHeader() {
         <a className="brand" href="#top" onClick={closeMenu}>
           <img className="brand-logo" src={logo} alt="" width={30} height={30} />
           <span className="brand-name">{project.name}</span>
-          <Badge tone="warn">{t('brand.beta')}</Badge>
         </a>
         <nav id="site-nav" className="site-nav" aria-label={t('ui.sections')}>
           {NAV.map((item) => (
