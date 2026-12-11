@@ -19,6 +19,9 @@ export function LanguageSwitcher() {
   return (
     <label className="switcher lang-switcher">
       <Icon name="globe" size={16} />
+      <span className="lang-code" aria-hidden="true">
+        {lang.toUpperCase()}
+      </span>
       <select
         className="lang-select"
         aria-label={t('ui.language')}

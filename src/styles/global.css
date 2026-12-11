@@ -104,14 +104,6 @@ h1, h2, h3 {
   }
 }
 
-/* En pantallas chicas el badge beta del header se omite
-   para que la marca quepa en una línea (el hero lo muestra igualmente). */
-@media (max-width: 560px) {
-  .brand .badge {
-    display: none;
-  }
-}
-
 /* En móviles estrechos el GitHub del header se omite (el footer lo mantiene),
    el globo del selector se oculta y la marca se reduce para evitar el wrap. */
 @media (max-width: 420px) {
@@ -142,6 +134,31 @@ h1, h2, h3 {
   .switcher {
     padding: 3px 6px;
   }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  /* En móvil se ve el código (ES, PT…) y el select nativo, invisible, queda encima. */
+  .lang-switcher {
+    position: relative;
+  }
+
+  .lang-switcher .lang-code {
+    display: inline-block;
+    padding: 3px 14px 3px 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--lang-chevron) no-repeat right 1px center;
+  }
+
+  .lang-switcher .lang-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+  }
 }
 
 /* El estado del roadmap baja a su propia línea en móvil. */
@@ -154,7 +171,7 @@ h1, h2, h3 {
 
 .site-nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   margin-left: auto;
 }
 
@@ -162,7 +179,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
@@ -194,6 +211,7 @@ h1, h2, h3 {
 }
 
 .switcher {
+  --lang-chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fa1b3' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
   display: flex;
   align-items: center;
   gap: 2px;
@@ -223,13 +241,17 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
+.lang-code {
+  display: none;
+}
+
 .lang-select {
   appearance: none;
   font: inherit;
   font-size: 0.8rem;
   color: var(--text);
   background-color: transparent;
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238fa1b3' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: var(--lang-chevron);
   background-repeat: no-repeat;
   background-position: right 2px center;
   border: 0;
@@ -275,8 +297,9 @@ a.icon-btn,
   display: none;
 }
 
-/* Por debajo de ~980px el nav de anclas pasa a un panel desplegable bajo el header. */
-@media (max-width: 980px) {
+/* Por debajo de 1200px el nav de anclas pasa a un panel desplegable bajo el header
+   (los idiomas más largos, es/pt/id, necesitan ~1170px para la fila completa). */
+@media (max-width: 1200px) {
   .menu-btn {
     display: inline-flex;
   }
