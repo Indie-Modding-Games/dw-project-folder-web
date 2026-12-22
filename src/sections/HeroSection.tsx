@@ -1,88 +1,50 @@
-import heroBanner from '../assets/hero-banner.webp'
-import heroLogo from '../assets/hero.webp'
-import { TechChipList } from '../components/TechChipList'
-import { links } from '../content/links'
-import { phases, project } from '../content/project'
+import logo from '../assets/hero/logo.webp'
+import logoSmall from '../assets/hero/logo-640.webp'
+import { LOGO_SIZES } from '../content/hero'
+import { useHourChange } from '../hooks/useHourChange'
 import { useI18n } from '../i18n/context'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
-import { Card } from '../ui/Card'
-import { Icon, type IconName } from '../ui/Icon'
-import { ProgressBadge } from '../ui/ProgressBadge'
 
-/** El "qué es" vive aquí, fusionado con la cabecera de beta. */
-const FEATURES: { icon: IconName; titleKey: string; bodyKey: string }[] = [
-  { icon: 'play', titleKey: 'overview.f1Title', bodyKey: 'overview.f1Body' },
-  { icon: 'book', titleKey: 'overview.f2Title', bodyKey: 'overview.f2Body' },
-  { icon: 'copy', titleKey: 'overview.f3Title', bodyKey: 'overview.f3Body' },
-  { icon: 'linux', titleKey: 'overview.f4Title', bodyKey: 'overview.f4Body' },
-]
-
-/** Cabecera de la landing: identidad + qué es + CTAs + estado del roadmap.
- *  En escritorio: dos columnas (copy a la izquierda, panel de features a la derecha). */
+/** The island follows the visitor's hour: index.html sets `data-hour` before paint and the CSS picks the picture. */
 export function HeroSection() {
   const { t } = useI18n()
+  const { leaving, clear } = useHourChange()
   return (
-    <section className="hero" id="top" style={{ backgroundImage: `url(${heroBanner})` }}>
-      <div className="container hero-inner">
-        <div className="hero-kicker">
-          <div className="hero-tags">
-            <Badge tone="warn">{t('brand.beta')}</Badge>
-            <Badge tone="neutral">{t('hero.engine')}</Badge>
-            <span className="hero-roadmap">
-              <ProgressBadge
-                phases={phases.map((p) => ({ status: p.status, label: t(p.titleKey) }))}
-              />
-              <span className="hero-roadmap-label">
-                {t('hero.roadmap')} · {project.roadmapUpdated}
-              </span>
-            </span>
-          </div>
-          <p className="eyebrow">{t('hero.eyebrow')}</p>
+    <section className="hero" id="top">
+      <div className="hero-art" aria-hidden="true">
+        {leaving ? <div key={leaving} className="hero-leaving" data-hour={leaving} onAnimationEnd={clear} /> : null}
+        <div className="hero-bits">
+          {Array.from({ length: 7 }, (_, index) => (
+            <i key={index} />
+          ))}
         </div>
-
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <h1 className="hero-title">
-              <img className="hero-logo" src={heroLogo} alt={t('hero.logoAlt')} width={920} height={613} fetchPriority="high" />
-              <span className="hero-sub">{t('hero.title')}</span>
-            </h1>
-            <p className="hero-lead">{t('hero.lead')}</p>
-            <div className="hero-ctas">
-              <Button href="#downloads" icon="download">
-                {t('hero.ctaDownload')}
-              </Button>
-              <Button href={links.youtube} external variant="ghost" icon="youtube">
-                {t('hero.ctaWatch')}
-              </Button>
-              <Button href={links.github} external variant="ghost" icon="github" className="btn-icon-only">
-                {t('nav.github')}
-              </Button>
-            </div>
+      </div>
+      <div className="container hero-row">
+        <img
+          className="hero-logo"
+          src={logo}
+          srcSet={`${logoSmall} 640w, ${logo} 1040w`}
+          sizes={LOGO_SIZES}
+          width={1040}
+          height={495}
+          alt={t('hero.logoAlt')}
+          fetchPriority="high"
+        />
+        <div className="hero-copy">
+          <h1>
+            <span className="visually-hidden">Digimon Project Folder: </span>
+            {t('hero.title')}
+          </h1>
+          <div className="hero-actions">
+            <Button id="hero-download" href="#downloads" icon="download">
+              {t('hero.ctaDownload')}
+            </Button>
+            <Button href="#media" variant="ghost" icon="play" className="hero-watch">
+              {t('hero.ctaWatch')}
+            </Button>
           </div>
-
-          <div className="hero-features-panel">
-            <h2 className="hero-features-title">{t('overview.title')}</h2>
-            <div className="hero-features">
-              {FEATURES.map((f) => (
-                <Card
-                  key={f.titleKey}
-                  className="hero-feature"
-                  eyebrow={
-                    <span className="feature-icon">
-                      <Icon name={f.icon} size={20} />
-                    </span>
-                  }
-                  title={t(f.titleKey)}
-                >
-                  <p className="card-text">{t(f.bodyKey)}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
+          <p className="hero-note">{t('hero.note')}</p>
         </div>
-
-        <TechChipList label={t('overview.techsLabel')} items={project.techs} />
       </div>
     </section>
   )

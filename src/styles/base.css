@@ -1,0 +1,316 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header) + 16px);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:is(.menu-open, :has(dialog[open])) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+:lang(ja) body,
+html:lang(ja) body {
+  word-break: auto-phrase;
+}
+
+html:lang(ko) body {
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: 1.0625rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), 1180px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 44px;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-title {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  max-width: 46rem;
+  margin-bottom: 24px;
+}
+
+.section-title > p {
+  color: var(--muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+/* Actions */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+}
+
+.ext-link {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+.new-tab {
+  display: inline-block;
+  margin-left: 0.3em;
+  vertical-align: -0.1em;
+  opacity: 0.8;
+}
+
+.btn .new-tab {
+  margin-left: -2px;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--gold-hover);
+  }
+
+  .btn-ghost:hover,
+  .icon-btn:hover {
+    background: var(--surface-2);
+  }
+}
+
+/* State of a feature: the icon, the word and the border say it; colour only helps. */
+
+.status {
+  --tone: var(--design);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 11px 4px 8px;
+  border: 1.5px solid var(--tone);
+  border-radius: 999px;
+  color: var(--tone);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.status-available {
+  --tone: var(--available);
+}
+
+.status-testing {
+  --tone: var(--testing);
+}
+
+.status-building {
+  --tone: var(--building);
+}
+
+.status-design {
+  border-style: dashed;
+}
+
+.status.is-overlay {
+  background: var(--chip);
+}
+
+[data-theme="light"] .status.is-overlay {
+  --tone: #f3f8ff;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --gutter: 28px;
+  }
+
+  .section {
+    padding-block: 60px;
+  }
+
+  .section-title {
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .section {
+    padding-block: 72px;
+  }
+}
+
+/* Folded on phones, always open where there is room. */
+
+.fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+@supports selector(::details-content) {
+  @media (min-width: 760px) {
+    .fold > summary {
+      display: none;
+    }
+
+    .fold::details-content {
+      content-visibility: visible;
+      height: auto;
+    }
+  }
+}

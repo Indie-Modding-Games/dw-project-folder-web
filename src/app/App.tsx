@@ -3,7 +3,7 @@ import { CatalogView } from '../views/CatalogView'
 import { HomeView } from '../views/HomeView'
 import { DocumentSync } from './DocumentSync'
 
-/** Raíz de composición: store de preferencias + selección de vista (dev: /dev/catalog). */
+/** Composition root: preferences store and the view (/dev/catalog only in development). */
 export default function App({ store }: { store: PrefsStore }) {
   const showCatalog = import.meta.env.DEV && window.location.pathname.includes('/dev/catalog')
   return (

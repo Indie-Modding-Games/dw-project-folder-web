@@ -1,0 +1,254 @@
+.legend {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legend dt {
+  flex: 0 0 8.6rem;
+}
+
+.legend dd {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.expansion {
+  display: grid;
+  gap: 16px;
+  padding-block: 20px 28px;
+}
+
+.expansion-text {
+  display: grid;
+  gap: 10px;
+}
+
+.expansion h3,
+.town h3,
+.world-map h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+}
+
+.expansion p,
+.look p,
+.more-list p {
+  color: var(--muted);
+}
+
+.town {
+  display: grid;
+  gap: 14px;
+  padding-block: 4px 40px;
+}
+
+.town .switcher-layer img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.art-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* World map: the phone sees it large and pans sideways. */
+
+.world-map-picture {
+  overflow-x: auto;
+  border-radius: 0;
+  background: #588eac;
+  scrollbar-width: none;
+}
+
+.world-map-picture > img {
+  width: auto;
+  max-width: none;
+  height: 400px;
+}
+
+.world-map-picture .picture-zoom,
+.world-map-picture .illustration-label {
+  display: none;
+}
+
+.world-map-text {
+  display: grid;
+  gap: 8px;
+  padding-block: 16px 28px;
+}
+
+.world-map-text p {
+  color: var(--muted);
+}
+
+.world-map-hint {
+  font-size: 0.9375rem;
+}
+
+.looks {
+  display: grid;
+  gap: 32px;
+  padding-block: 40px 36px;
+}
+
+.look {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.look-text {
+  display: grid;
+  gap: 8px;
+}
+
+.more-title {
+  margin-bottom: 8px;
+}
+
+.more-list li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .legend {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  .legend div {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .section-title:has(.legend) {
+    max-width: none;
+  }
+
+  .world-map {
+    position: relative;
+  }
+
+  .world-map-picture > img {
+    width: 100%;
+    height: auto;
+    max-height: 760px;
+    object-fit: cover;
+  }
+
+  .world-map-picture .picture-zoom {
+    display: grid;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .world-map-hint {
+    display: none;
+  }
+
+  .looks {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 28px;
+  }
+
+  .look-title {
+    grid-column: 1 / -1;
+  }
+
+  .more-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 28px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .expansion {
+    grid-template-columns: minmax(0, 21fr) minmax(0, 40fr);
+    align-items: center;
+    gap: 44px;
+    padding-block: 28px;
+  }
+
+  .expansion:nth-of-type(even) .expansion-text {
+    order: 1;
+  }
+
+  .expansion:nth-of-type(even) {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 21fr);
+  }
+
+  .expansion-text {
+    gap: 14px;
+  }
+
+  .expansion p {
+    font-size: 1.125rem;
+  }
+
+  .town {
+    grid-template-columns: 1fr auto;
+    padding-block: 28px 64px;
+  }
+
+  .town .switcher-block {
+    grid-column: 1 / -1;
+    justify-items: center;
+  }
+
+  .town .switcher-layer img {
+    aspect-ratio: 21 / 9;
+  }
+
+  .town .segmented {
+    width: 460px;
+  }
+
+  .town .art-note {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+
+  .world-map-text {
+    position: absolute;
+    bottom: 28px;
+    left: max(var(--gutter), 50% - 590px);
+    width: 400px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+  }
+
+  .looks {
+    gap: 48px 40px;
+    padding-block: 64px 48px;
+  }
+
+  .look-title {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 21fr);
+    align-items: center;
+    gap: 44px;
+  }
+
+  .look-title h3 {
+    font-size: 1.75rem;
+  }
+
+  .more-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

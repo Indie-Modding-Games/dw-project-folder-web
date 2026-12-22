@@ -1,95 +1,84 @@
-import type { PlatformRelease } from '../content/downloads'
+import type { Platform } from '../content/downloads'
+import { links } from '../content/links'
 import type { ResolvedFormat } from '../hooks/useLatestRelease'
 import { useI18n } from '../i18n/context'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
-import { Card } from '../ui/Card'
+import { CopyButton } from '../ui/CopyButton'
+import { ExternalLink } from '../ui/ExternalLink'
 import { Icon } from '../ui/Icon'
-import { KeyValue } from '../ui/KeyValue'
 
 export interface DownloadPlatformCardProps {
-  release: PlatformRelease
-  /** Tag del release, o «último release» mientras no hay datos. */
-  versionLabel: string
-  /** Opciones resueltas del release; vacío → botón único de reserva o deshabilitado. */
-  options: ResolvedFormat[]
+  platform: Platform
+  formats: ResolvedFormat[]
+  version: string | null
+  /** The visitor's own system: larger and with the only gold button. */
+  featured?: boolean
 }
 
-/**
- * Tarjeta de descarga por plataforma. Linux, macOS y Windows usan ESTE mismo componente:
- * el estado y las opciones (AppImage, .deb, .dmg, .pkg…) llegan como props, no hay
- * ningún `if` con el nombre del SO (LSP). Una plataforma puede ofrecer varias descargas.
- */
-export function DownloadPlatformCard({ release, versionLabel, options }: DownloadPlatformCardProps) {
+/** One platform. Everything technical stays folded; a release without its files links to GitHub. */
+export function DownloadPlatformCard({ platform, formats, version, featured }: DownloadPlatformCardProps) {
   const { t, tArr } = useI18n()
-  const available = release.status === 'available'
-  const primary = options[0]
-  const title = primary ? primary.fileName : release.fileName
-
-  // Pie de la tarjeta: una fila de botones (una por formato) o el enlace de reserva.
-  let footer
-  if (available && options.length > 0) {
-    footer = (
-      <>
-        {options.map((opt, i) => (
-          <Button key={opt.url} href={opt.url} external icon="download" variant={i === 0 ? 'primary' : 'ghost'}>
-            {opt.label} · {opt.sizeLabel}
-          </Button>
-        ))}
-      </>
-    )
-  } else if (available) {
-    // Cargando o sin API: enlazamos a la página de releases como reserva.
-    footer = (
-      <Button href={release.url} external icon="download">
-        {t('downloads.download')}
-      </Button>
-    )
-  } else {
-    footer = (
-      <Button disabled icon="download">
-        {t('downloads.download')}
-      </Button>
-    )
-  }
-
+  const [main, ...others] = formats
+  const firstRun = <p className="download-first">{t(platform.firstRunKey)}</p>
   return (
-    <Card
-      className="download-card"
-      eyebrow={
-        <span className="os-row">
-          <Icon name={release.icon} size={20} />
-          <span className="os-name">{release.osKey}</span>
-          <Badge tone={available ? 'success' : 'warn'}>
-            {t(available ? 'downloads.available' : 'downloads.soon')}
-          </Badge>
-        </span>
-      }
-      title={title}
-      footer={footer}
-    >
-      <div className="kv-list">
-        <KeyValue label={t('downloads.version')} value={versionLabel} />
-        {options.length > 0 ? (
-          <KeyValue label={t('downloads.formats')} value={options.map((o) => o.label).join(' · ')} />
-        ) : null}
-        {primary?.sha256 ? (
-          <KeyValue
-            label={t('downloads.sha')}
-            value={`${primary.sha256.slice(0, 12)}…`}
-            copyText={primary.sha256}
-            copyLabel={t('downloads.sha')}
-            copiedLabel={t('downloads.copied')}
-          />
-        ) : null}
-      </div>
-      <p className="card-text">{t(release.howtoKey)}</p>
-      <p className="reqs-label">{t('downloads.requirements')}</p>
-      <ul className="reqs-list">
-        {tArr(release.reqsKey).map((req) => (
-          <li key={req}>{req}</li>
+    <article className={`download${featured ? ' is-featured' : ''}`}>
+      <header>
+        <Icon name={platform.icon} size={featured ? 40 : 28} />
+        <div>
+          {featured ? <p className="download-yours">{t('downloads.yourSystem')}</p> : null}
+          <h3>{platform.name}</h3>
+          {main ? <p className="download-file">{[version, main.label, main.size].filter(Boolean).join(' · ')}</p> : null}
+        </div>
+      </header>
+      {main ? (
+        <a className={`btn ${featured ? 'btn-primary' : 'btn-ghost'}`} href={main.url}>
+          <Icon name="download" size={18} />
+          <span>{t('hero.ctaDownloadFor', { os: platform.name })}</span>
+        </a>
+      ) : (
+        <Button href={links.releases} external variant="ghost">
+          {t('downloads.allFiles')}
+        </Button>
+      )}
+      {featured ? firstRun : null}
+      <details>
+        <summary>{t('downloads.details')}</summary>
+        {featured ? null : firstRun}
+        <h4>{t('downloads.requirements')}</h4>
+        <ul>
+          {tArr(platform.requirementsKey).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        {others.map((format) => (
+          <p key={format.url}>
+            <a className="format-link" href={format.url}>
+              <Icon name="download" size={16} />
+              {format.label} · {format.size}
+            </a>
+          </p>
         ))}
-      </ul>
-    </Card>
+        {main ? (
+          <>
+            <dl className="download-data">
+              <dt>{t('downloads.file')}</dt>
+              <dd className="mono">{main.fileName}</dd>
+              {main.sha256 ? (
+                <>
+                  <dt>{t('downloads.sha')}</dt>
+                  <dd className="mono download-sha">
+                    <span>{main.sha256}</span>
+                    <CopyButton text={main.sha256} label={t('downloads.sha')} />
+                  </dd>
+                </>
+              ) : null}
+            </dl>
+            <p>
+              <ExternalLink href={links.releases}>{t('downloads.allFiles')}</ExternalLink>
+            </p>
+          </>
+        ) : null}
+      </details>
+    </article>
   )
 }

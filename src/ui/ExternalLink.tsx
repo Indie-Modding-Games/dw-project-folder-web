@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Icon } from './Icon'
+import { NewTabMark } from './NewTabMark'
 
 export interface ExternalLinkProps {
   href: string
@@ -7,12 +7,11 @@ export interface ExternalLinkProps {
   className?: string
 }
 
-/** Enlace externo consistente: target, rel e icono automáticos. */
 export function ExternalLink({ href, children, className = '' }: ExternalLinkProps) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`ext-link ${className}`.trim()}>
       {children}
-      <Icon name="external" size={14} />
+      <NewTabMark />
     </a>
   )
 }

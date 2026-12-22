@@ -1,72 +1,73 @@
-import { useMemo } from 'react'
-import { links } from '../content/links'
-import { releases, type PlatformRelease } from '../content/downloads'
 import { DownloadPlatformCard } from '../components/DownloadPlatformCard'
-import { useLatestRelease, type ResolvedFormat } from '../hooks/useLatestRelease'
+import { platforms, steps } from '../content/downloads'
+import { useLatestRelease } from '../hooks/useLatestRelease'
+import { usePlatform } from '../hooks/usePlatform'
 import { useI18n } from '../i18n/context'
-import { Button } from '../ui/Button'
+import { CopyButton } from '../ui/CopyButton'
+import { ExternalLink } from '../ui/ExternalLink'
 import { Icon } from '../ui/Icon'
 import { SectionTitle } from '../ui/SectionTitle'
 
-interface CardData {
-  release: PlatformRelease
-  versionLabel: string
-  options: ResolvedFormat[]
-}
-
-/**
- * Windows, macOS y Linux se renderizan desde el mismo dato: ningún `if` de SO aquí.
- * El enlace real, el nombre, el tamaño y el SHA-256 salen del último release (snapshot del
- * build refrescado con la API). Una plataforma puede ofrecer varias opciones.
- */
+/** The visitor's system first; without a known system the four cards weigh the same. */
 export function DownloadsSection() {
   const { t } = useI18n()
-  const { resolved, byPlatform, releaseUrl } = useLatestRelease()
-
-  const data = useMemo<CardData[]>(
-    () =>
-      releases.map((def) => {
-        const res = byPlatform[def.id]
-        if (!resolved || !res) {
-          // Sin datos del release: enlace de reserva a la página de releases.
-          return { release: def, versionLabel: t('ui.latestRelease'), options: [] }
-        }
-        const status = res.formats.length > 0 ? 'available' : 'coming-soon'
-        return { release: { ...def, status }, versionLabel: res.versionLabel, options: res.formats }
-      }),
-    [byPlatform, resolved, t],
-  )
-
-  // Enlace directo a la prerelease más reciente (o a la lista de releases si falla).
-  const prereleaseUrl = releaseUrl ?? links.releases
+  const { version, isStable, testing, downloads } = useLatestRelease()
+  const visitor = usePlatform()
+  const own = platforms.find((platform) => platform.id === visitor)
+  const others = platforms.filter((platform) => platform !== own)
 
   return (
-    <section className="section" id="downloads">
+    <section className="section section-alt" id="downloads">
       <div className="container">
-        <SectionTitle
-          id="downloads"
-          eyebrow={t('downloads.eyebrow')}
-          title={t('downloads.title')}
-          subtitle={t('downloads.subtitle')}
-        />
-        <div className="grid grid-3 downloads-grid">
-          {data.map(({ release, versionLabel, options }) => (
-            <DownloadPlatformCard key={release.id} release={release} versionLabel={versionLabel} options={options} />
+        <SectionTitle title={t('downloads.title')} subtitle={t('downloads.subtitle')}>
+          {version ? (
+            <p className="downloads-version">
+              <Icon name={isStable ? 'check' : 'flask'} size={18} />
+              {t(isStable ? 'downloads.stable' : 'downloads.testingOnly', { version })}
+            </p>
+          ) : null}
+        </SectionTitle>
+
+        {visitor === 'unsupported' ? (
+          <div className="downloads-phone">
+            <div>
+              <h3>{t('downloads.phoneTitle')}</h3>
+              <p>{t('downloads.phoneBody')}</p>
+            </div>
+            <CopyButton text={window.location.href.split('#')[0]} label={t('downloads.copyLink')} labelled />
+          </div>
+        ) : null}
+
+        {own ? (
+          <>
+            <DownloadPlatformCard platform={own} formats={downloads[own.id]} version={version} featured />
+            <h3 className="downloads-others">{t('downloads.otherSystems')}</h3>
+          </>
+        ) : null}
+        <div className={`downloads-grid${own ? '' : ' is-even'}`}>
+          {others.map((platform) => (
+            <DownloadPlatformCard key={platform.id} platform={platform} formats={downloads[platform.id]} version={version} />
           ))}
         </div>
-        <div className="downloads-prereleases">
-          <p>
-            <Icon name="bug" size={16} />
-            <span>{t('downloads.prereleasesHint')}</span>
-          </p>
-          <Button href={prereleaseUrl} external variant="ghost" icon="github">
-            {t('downloads.viewPrereleases')}
-          </Button>
+
+        <ol className="steps">
+          {steps.map(({ titleKey, bodyKey }) => (
+            <li key={titleKey}>
+              <h3>{t(titleKey)}</h3>
+              <p>{t(bodyKey)}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="downloads-foot">
+          <p>{t('downloads.note')}</p>
+          {testing ? (
+            <p>
+              <strong>{t('downloads.testingTitle')}</strong> {t('downloads.testingBody')}{' '}
+              <ExternalLink href={testing.url}>{t('downloads.testingCta', { version: testing.version })}</ExternalLink>
+            </p>
+          ) : null}
         </div>
-        <p className="section-note">
-          <Icon name="book" size={16} />
-          <span>{t('downloads.note')}</span>
-        </p>
       </div>
     </section>
   )

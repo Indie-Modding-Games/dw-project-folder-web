@@ -1,27 +1,30 @@
 import { useCopy } from '../hooks/useCopy'
+import { useI18n } from '../i18n/context'
 import { Icon } from './Icon'
 
 export interface CopyButtonProps {
   text: string
-  /** Título accesible / tooltip. */
   label: string
-  /** Texto mostrado tras copiar (p. ej. '¡Copiado!'). */
-  copiedLabel: string
+  /** Full button with its label; the compact one shows only the icon. */
+  labelled?: boolean
 }
 
-/** Botón de copiado con feedback; usado para checksums y rutas. */
-export function CopyButton({ text, label, copiedLabel }: CopyButtonProps) {
+export function CopyButton({ text, label, labelled }: CopyButtonProps) {
+  const { t } = useI18n()
   const { state, copy } = useCopy()
+  const copied = state === 'copied'
   return (
-    <button type="button" className="copy-btn" aria-label={label} title={label} onClick={() => void copy(text)}>
-      {state === 'copied' ? (
-        <>
-          <Icon name="check" size={14} />
-          <span className="mono">{copiedLabel}</span>
-        </>
-      ) : (
-        <Icon name="copy" size={14} />
-      )}
+    <button
+      type="button"
+      className={labelled ? 'btn btn-primary' : 'icon-btn'}
+      aria-label={labelled ? undefined : label}
+      onClick={() => void copy(text)}
+    >
+      <Icon name={copied ? 'check' : 'copy'} size={18} />
+      {labelled ? <span>{copied ? t('downloads.copied') : label}</span> : null}
+      <span className="visually-hidden" role="status">
+        {copied ? t('downloads.copied') : ''}
+      </span>
     </button>
   )
 }

@@ -3,23 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0e13" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071633" />
     <!--seo:start-->
-    <title>Digimon Project Folder — port nativo de PC</title>
-    <meta name="description" content="Digimon Project Folder: port nativo de PC del clásico de PlayStation de 1999 con el motor dwe." />
+    <title>Digimon Project Folder</title>
+    <meta name="description" content="Digimon Project Folder" />
     <!--seo:end-->
     <script>
-      // Antes de pintar: tema guardado (sin parpadeo) y, en la raíz, el idioma que eligió el visitante.
-      // Lee el store persistido de src/state/prefs.ts (PREFS_KEY).
-      try {
-        var prefs = (JSON.parse(localStorage.getItem('dwe-prefs') || 'null') || {}).state || {}
-        if (prefs.theme === 'light') document.documentElement.dataset.theme = 'light'
-        var base = '%BASE_URL%'
-        if (prefs.preferredLang && prefs.preferredLang !== 'es' && location.pathname === base) {
-          location.replace(base + prefs.preferredLang + '/' + location.hash)
+      // Before paint: hour of the hero picture and its preload, saved theme and, at the root, the language the visitor picked.
+      // Reads the store persisted by src/state/prefs.ts (PREFS_KEY).
+      ;(function (html) {
+        var root = '%BASE_URL%'
+        // Only a copy built with SITE_BASE=./ lets ?hora= pick the hour.
+        var forced = root.charAt(0) !== '/' && { amanecer: 'dawn', dia: 'day', atardecer: 'sunset', noche: 'night' }[new URLSearchParams(location.search).get('hora')]
+        window.hourNow = function () {
+          var hour = new Date().getHours()
+          return forced || (hour < 5 || hour > 19 ? 'night' : hour < 8 ? 'dawn' : hour < 17 ? 'day' : 'sunset')
         }
-      } catch (e) {}
+        html.dataset.hour = window.hourNow()
+        try {
+          var prefs = (JSON.parse(localStorage.getItem('dwe-prefs') || 'null') || {}).state || {}
+          if (prefs.theme === 'light') html.dataset.theme = 'light'
+          var pictures = window.heroPictures && window.heroPictures[html.dataset.hour]
+          if (pictures) {
+            var preload = document.createElement('link')
+            preload.rel = 'preload'
+            preload.as = 'image'
+            preload.fetchPriority = 'high'
+            preload.href = pictures[matchMedia('(min-width: 900px)').matches ? 1 : 0]
+            document.head.append(preload)
+          }
+          var path = location.pathname.replace(/index\.html$/, '')
+          var atRoot = root.charAt(0) === '/' ? path === root : html.lang === 'es' && location.protocol !== 'file:'
+          if (atRoot && prefs.preferredLang && prefs.preferredLang !== 'es') {
+            location.replace(path + prefs.preferredLang + '/' + location.search + location.hash)
+          }
+        } catch (e) {}
+      })(document.documentElement)
     </script>
   </head>
   <body>

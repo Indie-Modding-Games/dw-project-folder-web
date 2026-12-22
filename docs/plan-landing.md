@@ -24,6 +24,8 @@
 
 ## 3. Estructura de la página (secciones)
 
+**Estructura actual (v4, 2026-12-22):** Hero (logo, isla según la hora) → franja con las tres expansiones → **Hoy** (solo lo que ya trae la versión estable) → **Lo que viene** (cada cosa con su estado: en pruebas, en desarrollo o en diseño) → **Camino a la 1.0** → **Descargas** → **Vídeos** → **Preguntas** → **Comunidad y apoyo** → Footer. Primero el móvil: el CSS parte del teléfono y solo añade espacio. Lo que sigue en este documento es el plan original y queda como referencia.
+
 **Orden de implementación (v3, 2026-11-05; actualizado 2026-11-25):** Hero —que fusiona el "Qué es": badge de beta, features y tech chips— → **Descargas** → **Mejoras y cambios** → Media → Comunidad → Donaciones → FAQ → Footer. El resumen como sección independiente desaparece; el nav solo ancla secciones reales.
 
 ### 3.1 Hero

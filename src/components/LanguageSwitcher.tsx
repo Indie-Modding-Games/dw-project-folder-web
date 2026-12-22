@@ -2,7 +2,7 @@ import { useI18n } from '../i18n/context'
 import { LANGS, type Lang } from '../i18n/types'
 import { Icon } from '../ui/Icon'
 
-/** Nombre de cada idioma escrito en sí mismo (estándar en selectores). */
+/** Each language written in itself. */
 const NAMES: Record<Lang, string> = {
   es: 'Español',
   en: 'English',
@@ -13,12 +13,15 @@ const NAMES: Record<Lang, string> = {
   ko: '한국어',
 }
 
-/** Selector de idioma compacto: globo + dropdown nativo accesible. */
+/** Globe and name over a native select. */
 export function LanguageSwitcher() {
   const { lang, setLang, t } = useI18n()
   return (
-    <label className="switcher lang-switcher">
-      <Icon name="globe" size={16} />
+    <label className="lang-switcher">
+      <Icon name="globe" size={20} />
+      <span className="lang-name" aria-hidden="true">
+        {NAMES[lang]}
+      </span>
       <span className="lang-code" aria-hidden="true">
         {lang.toUpperCase()}
       </span>

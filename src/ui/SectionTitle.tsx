@@ -1,18 +1,17 @@
+import type { ReactNode } from 'react'
+
 export interface SectionTitleProps {
-  /** id del <section> para anclas del header. */
-  id: string
-  eyebrow?: string
   title: string
   subtitle?: string
+  children?: ReactNode
 }
 
-/** Título normalizado de sección; el `id` lo usa el anchor de navegación. */
-export function SectionTitle({ id, eyebrow, title, subtitle }: SectionTitleProps) {
+export function SectionTitle({ title, subtitle, children }: SectionTitleProps) {
   return (
-    <div className="section-title" data-section={id}>
-      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+    <div className="section-title">
       <h2>{title}</h2>
-      {subtitle ? <p className="section-subtitle">{subtitle}</p> : null}
+      {subtitle ? <p>{subtitle}</p> : null}
+      {children}
     </div>
   )
 }

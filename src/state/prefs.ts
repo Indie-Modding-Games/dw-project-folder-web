@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react'
 import { useStore } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { createStore } from 'zustand/vanilla'
-import type { Lang } from '../i18n/types'
+import { loadCatalog, type Lang } from '../i18n/types'
 
 export type Theme = 'dark' | 'light'
 
@@ -35,7 +35,7 @@ export function createPrefsStore(lang: Lang) {
         theme: 'dark',
         preferredLang: null,
         hydrated: false,
-        setLang: (next) => set({ lang: next, preferredLang: next }),
+        setLang: (next) => void loadCatalog(next).then(() => set({ lang: next, preferredLang: next })),
         keepLang: () => set({ preferredLang: get().lang }),
         toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
       }),

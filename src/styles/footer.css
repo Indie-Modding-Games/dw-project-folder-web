@@ -1,0 +1,368 @@
+/* The closing scene. It is always evening here, so the footer keeps the dark palette in both themes. */
+
+.site-footer {
+  --sky: rgb(7 18 40);
+  --sea: rgb(6 21 49);
+  --haze: rgb(7 21 48);
+  --mist: rgb(7 20 45);
+  --glint: rgb(124 199 255 / 0.2);
+  --text: #f3f8ff;
+  --muted: #c3d5ee;
+  --link: #9ad4ff;
+  --focus: #7ff0ff;
+  --surface: rgb(var(--scrim) / 0.84);
+  --surface-2: #12305f;
+  --line: rgb(255 255 255 / 0.16);
+  --line-strong: rgb(255 255 255 / 0.42);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  background: linear-gradient(var(--bg), var(--haze) 80px, var(--mist) 165px, var(--sky) 290px, var(--sea) 540px);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+[data-theme="light"] .site-footer {
+  --scrim: 26 19 66;
+  --sky: rgb(44 39 111);
+  --sea: rgb(37 35 91);
+  --haze: rgb(208 211 240);
+  --mist: rgb(146 137 198);
+  --glint: rgb(255 214 170 / 0.16);
+  --surface: rgb(20 18 58 / 0.84);
+  --surface-2: #3d3a86;
+  --muted: #d9d6f2;
+  --link: #ffd9a0;
+}
+
+.closing-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.closing-scene picture {
+  display: none;
+}
+
+.closing-scene .scene-night {
+  display: block;
+}
+
+[data-theme="light"] .closing-scene .scene-night {
+  display: none;
+}
+
+[data-theme="light"] .closing-scene .scene-dusk {
+  display: block;
+}
+
+.closing-scene img {
+  position: absolute;
+  top: 188px;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 340px;
+  translate: -50% 0;
+  mask: linear-gradient(transparent, #000 22%, #000 82%, transparent);
+}
+
+.scene-stars {
+  position: absolute;
+  top: 170px;
+  left: 0;
+  width: calc(100% + 480px);
+  height: 230px;
+  background-image:
+    radial-gradient(circle 1px, #fff 99%, transparent), radial-gradient(circle 1px, #cfe9ff 99%, transparent),
+    radial-gradient(circle 1.5px, #9fdcff 99%, transparent), radial-gradient(circle 1px, #fff 99%, transparent);
+  background-position: 30px 20px, 170px 90px, 310px 45px, 410px 130px;
+  background-size: 480px 170px, 240px 210px, 480px 190px, 160px 150px;
+  opacity: 0.55;
+  mask: linear-gradient(transparent, #000 25%, transparent);
+}
+
+.closing-copy {
+  display: grid;
+  gap: 14px;
+  padding-top: 144px;
+  text-align: center;
+}
+
+.closing-copy > img {
+  width: min(270px, 74%);
+  /* Fixed, so the text always starts below the shore. */
+  height: 366px;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: top;
+  filter: drop-shadow(0 6px 14px rgb(var(--scrim) / 0.55));
+}
+
+.closing-copy h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
+}
+
+.closing-copy p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.closing-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.closing-actions .btn {
+  min-height: 54px;
+}
+
+.footer-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+  margin-top: 40px;
+}
+
+.footer-map h3 {
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+}
+
+.footer-map a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--muted);
+  line-height: 24px;
+  text-decoration: none;
+}
+
+/* The mark never wraps alone to the next line. */
+.footer-map .new-tab {
+  position: absolute;
+  margin-top: 5px;
+}
+
+.footer-map nav:last-child {
+  grid-column: 1 / -1;
+}
+
+.footer-map nav:last-child ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.footer-social a,
+.footer-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-bar {
+  display: grid;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-tools .icon-btn,
+.footer-tools .lang-switcher {
+  order: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.footer-tools .lang-switcher {
+  flex: none;
+  min-height: 44px;
+}
+
+.footer-legal {
+  display: grid;
+  gap: 8px;
+  max-width: 68rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .footer-map a:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .footer-social a:hover,
+  .footer-up:hover {
+    background: var(--surface-2);
+  }
+}
+
+@media (min-width: 560px) {
+  /* Here the picture is the wide one, still centred on the island. */
+  .closing-scene img {
+    height: 420px;
+    translate: -64% 0;
+  }
+
+  .closing-copy > img {
+    height: 440px;
+  }
+
+  .closing-actions {
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+
+  .closing-actions p {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .closing-actions .btn {
+    padding-inline: 28px;
+  }
+}
+
+@media (min-width: 760px) {
+  .footer-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-map nav:last-child {
+    grid-column: auto;
+  }
+
+  .footer-map nav:last-child ul {
+    display: block;
+  }
+}
+
+@media (min-width: 1180px) {
+  .site-footer {
+    padding-bottom: 40px;
+    background: linear-gradient(var(--bg), var(--haze) 60px, var(--mist) 130px, var(--sky) 240px, var(--sea) 640px);
+  }
+
+  /* The water goes on a little below the picture and fades before the links. */
+  .closing-scene::after {
+    content: "";
+    position: absolute;
+    inset: 630px 0 auto;
+    height: 110px;
+    background: var(--glint);
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='132'%3E%3Cpath d='M8 9h26M120 5h14M188 21h34M62 33h20M150 49h26M18 61h16M96 73h34M206 81h18M52 97h26M140 107h16M10 121h22M184 125h30' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")
+        0 0 / 240px 132px,
+      linear-gradient(#000, transparent);
+    mask-composite: intersect;
+  }
+
+  .closing-scene img {
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    object-position: 45% center;
+    translate: none;
+    mask: linear-gradient(transparent, #000 24%, #000 86%, transparent);
+  }
+
+  /* Darkens only where the text sits. */
+  .closing-scene::before {
+    content: "";
+    position: absolute;
+    inset: 100px 0 auto;
+    z-index: 1;
+    height: 580px;
+    background: linear-gradient(90deg, rgb(var(--scrim) / 0.88), rgb(var(--scrim) / 0.7) 34%, transparent 56%);
+    mask: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+
+  .scene-stars {
+    top: 110px;
+    height: 300px;
+  }
+
+  .closing-copy {
+    align-content: center;
+    gap: 18px;
+    min-height: 680px;
+    max-width: 36rem;
+    padding-top: 100px;
+    text-align: start;
+  }
+
+  .closing-copy > img {
+    width: 400px;
+    height: auto;
+    margin: 0 0 6px;
+  }
+
+  .closing-actions {
+    justify-content: flex-start;
+  }
+
+  /* The water glints behind it. */
+  .closing-actions p {
+    justify-self: start;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .footer-map {
+    margin-top: 8px;
+  }
+
+  .footer-bar {
+    margin-top: 32px;
+  }
+
+  .footer-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .footer-tools {
+    order: 1;
+  }
+
+  .footer-tools .lang-name {
+    display: inline;
+  }
+
+  .footer-tools .lang-code {
+    display: none;
+  }
+}

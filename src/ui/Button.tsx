@@ -1,22 +1,24 @@
 import type { ReactNode } from 'react'
-import type { IconName } from './Icon'
+import type { IconName } from './icons'
 import { Icon } from './Icon'
+import { NewTabMark } from './NewTabMark'
 
 export interface ButtonProps {
   variant?: 'primary' | 'ghost'
   size?: 'md' | 'sm'
   icon?: IconName
-  /** Con href renderiza <a>; sin él, <button>. */
+  /** With an href it renders <a>, without it <button>. */
   href?: string
-  /** Añade target/rel a los enlaces externos. */
+  /** Opens in a new tab and says so. */
   external?: boolean
   onClick?: () => void
   disabled?: boolean
+  id?: string
   children: ReactNode
   className?: string
 }
 
-/** Átomo de acción único para toda la web (CTAs, descargas, donaciones). */
+/** The only action atom of the site. Primary (gold) is kept for the main action of each block. */
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -25,6 +27,7 @@ export function Button({
   external,
   onClick,
   disabled,
+  id,
   children,
   className = '',
 }: ButtonProps) {
@@ -33,12 +36,14 @@ export function Button({
     <>
       {icon ? <Icon name={icon} size={size === 'sm' ? 15 : 18} /> : null}
       <span>{children}</span>
+      {external ? <NewTabMark /> : null}
     </>
   )
 
   if (href) {
     return (
       <a
+        id={id}
         href={href}
         className={classes}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
