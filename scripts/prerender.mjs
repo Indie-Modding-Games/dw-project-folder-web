@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 
 /**
  * Turns the client build into one static page per language (/, /en/, /pt/…): full HTML for
- * crawlers and link previews, then React hydrates it. Also writes sitemap.xml and agents.txt.
+ * crawlers and link previews, then React hydrates it. Also writes 404.html, sitemap.xml and agents.txt.
  */
 const dist = new URL('../dist/', import.meta.url)
 const ssrDir = new URL('../dist-ssr/', import.meta.url)
@@ -40,6 +40,8 @@ for (const lang of ssr.LANGS) {
   await writeFile(new URL('index.html', dir), isPortable ? makePortable(html, isRoot ? 0 : 1) : html)
 }
 
+// GitHub Pages serves this file for every address that does not exist.
+if (!isPortable) await writeFile(new URL('404.html', dist), ssr.renderNotFound())
 await writeFile(new URL('sitemap.xml', dist), ssr.renderSitemap(new Date().toISOString().slice(0, 10)))
 // agents.txt predates the llms.txt convention; both serve the same notes.
 await copyFile(new URL('llms.txt', dist), new URL('agents.txt', dist))

@@ -17,6 +17,11 @@ export const zh: Catalog = {
     description: '用自主引擎完整呈现 1999 年 PlayStation 经典养成游戏的全部剧情。免费、开源，支持 Linux、Windows、macOS 和 Android。需要你自己的游戏光盘。',
     imageAlt: '岛屿上方的 Project Folder 标志',
   },
+  notFound: {
+    title: '此页面不存在',
+    text: '链接可能已过期或输入有误。小岛还在老地方。',
+    home: '返回首页',
+  },
   ui: {
     skip: '跳到正文',
     menu: '菜单',

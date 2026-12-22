@@ -49,7 +49,7 @@ function jsonLd(lang: Lang): string {
       '@id': org,
       name: 'Indie Modding Games',
       url: home,
-      logo: `${SITE_URL}favicon.svg`,
+      logo: `${SITE_URL}icon-512.png`,
       sameAs: [links.github, links.youtube, links.discord, links.kofi, links.patreon],
     },
     {

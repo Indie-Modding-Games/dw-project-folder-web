@@ -17,6 +17,11 @@ export const ko: Catalog = {
     description: '1999년 플레이스테이션 육성 게임 명작의 전체 이야기를 자체 엔진으로 즐기세요. 무료 오픈 소스이며 Linux, Windows, macOS, Android를 지원합니다. 본인의 디스크가 필요합니다.',
     imageAlt: '섬 위에 놓인 Project Folder 로고',
   },
+  notFound: {
+    title: '존재하지 않는 페이지입니다',
+    text: '링크가 오래되었거나 잘못 입력되었을 수 있습니다. 섬은 늘 있던 곳에 있습니다.',
+    home: '홈으로 돌아가기',
+  },
   ui: {
     skip: '본문으로 건너뛰기',
     menu: '메뉴',

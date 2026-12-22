@@ -30,6 +30,7 @@
 }
 
 .brand {
+  flex: none;
   display: grid;
   align-items: center;
   height: 44px;
@@ -187,19 +188,18 @@
 
 /* Desktop: one row. */
 
-@media (min-width: 1180px) {
+@media (min-width: 1000px) {
   :root {
     --header: 60px;
   }
 
-  .menu-btn,
-  .download-bar {
+  .menu-btn {
     display: none;
   }
 
   .header-row {
     justify-content: flex-start;
-    gap: 20px;
+    gap: clamp(8px, 4vw - 32px, 20px);
   }
 
   .site-menu {
@@ -221,10 +221,10 @@
 
   .nav-link {
     min-height: 44px;
-    padding-inline: 11px;
+    padding-inline: clamp(6px, 3vw - 24px, 11px);
     border: 0;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: clamp(0.875rem, 0.6rem + 0.45vw, 0.9375rem);
     white-space: nowrap;
   }
 
@@ -261,6 +261,14 @@
 
   .lang-code {
     display: inline;
+  }
+}
+
+/* Room for the download button in the bar, so the floating one goes. */
+
+@media (min-width: 1240px) {
+  .download-bar {
+    display: none;
   }
 
   .header-download {

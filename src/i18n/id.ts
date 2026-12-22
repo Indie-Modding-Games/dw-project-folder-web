@@ -17,6 +17,11 @@ export const id: Catalog = {
     description: 'Seluruh cerita game klasik PlayStation 1999 tentang membesarkan makhluk, di mesin buatan sendiri. Gratis dan sumber terbuka untuk Linux, Windows, macOS, dan Android. Kamu perlu cakram milikmu sendiri.',
     imageAlt: 'Logo Project Folder di atas sebuah pulau',
   },
+  notFound: {
+    title: 'Halaman ini tidak ada',
+    text: 'Tautannya mungkin sudah lama atau salah ketik. Pulaunya masih di tempat yang sama.',
+    home: 'Kembali ke beranda',
+  },
   ui: {
     skip: 'Langsung ke isi',
     menu: 'Menu',

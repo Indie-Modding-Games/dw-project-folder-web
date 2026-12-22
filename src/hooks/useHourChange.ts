@@ -45,6 +45,6 @@ async function loadPicture(hour: Hour) {
   const pictures = window.heroPictures?.[hour]
   if (!pictures) return
   const image = new Image()
-  image.src = pictures[matchMedia('(min-width: 900px)').matches ? 1 : 0]
+  image.src = pictures[matchMedia('(min-width: 480px)').matches ? 1 : 0]
   await image.decode().catch(() => undefined)
 }

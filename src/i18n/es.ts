@@ -16,6 +16,11 @@ export const es = {
     description: 'La historia completa del clásico de crianza de PlayStation de 1999 en un motor propio, gratis y de código abierto, para Linux, Windows, macOS y Android. Necesitas tu propio disco.',
     imageAlt: 'Logotipo de Project Folder sobre una isla',
   },
+  notFound: {
+    title: 'Esta página no existe',
+    text: 'Puede que el enlace sea antiguo o esté mal escrito. La isla sigue donde siempre.',
+    home: 'Volver al inicio',
+  },
   ui: {
     skip: 'Saltar al contenido',
     menu: 'Menú',

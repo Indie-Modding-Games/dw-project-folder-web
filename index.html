@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#071633" />
     <!--seo:start-->
@@ -30,7 +32,7 @@
             preload.rel = 'preload'
             preload.as = 'image'
             preload.fetchPriority = 'high'
-            preload.href = pictures[matchMedia('(min-width: 900px)').matches ? 1 : 0]
+            preload.href = pictures[matchMedia('(min-width: 480px)').matches ? 1 : 0]
             document.head.append(preload)
           }
           var path = location.pathname.replace(/index\.html$/, '')
