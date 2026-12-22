@@ -17,6 +17,11 @@ export const pt: Catalog = {
     description: 'A história completa do clássico de criação de criaturas do PlayStation de 1999 em um motor próprio, grátis e de código aberto, para Linux, Windows, macOS e Android. Você precisa do seu próprio disco.',
     imageAlt: 'Logotipo do Project Folder sobre uma ilha',
   },
+  notFound: {
+    title: 'Esta página não existe',
+    text: 'O link pode ser antigo ou estar escrito errado. A ilha continua no mesmo lugar.',
+    home: 'Voltar ao início',
+  },
   ui: {
     skip: 'Pular para o conteúdo',
     menu: 'Menu',

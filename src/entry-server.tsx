@@ -5,6 +5,7 @@ import { HREFLANG, LANGS, loadCatalog, type Lang } from './i18n/types'
 import { createPrefsStore } from './state/prefs'
 
 export { renderHead, renderSitemap } from './seo/head'
+export { renderNotFound } from './seo/notFound'
 export { HREFLANG, LANGS }
 
 await Promise.all(LANGS.map(loadCatalog))

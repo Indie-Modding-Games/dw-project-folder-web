@@ -17,6 +17,11 @@ export const ja: Catalog = {
     description: '1999年のプレイステーションの名作育成ゲームを、独自エンジンで全編プレイ。無料・オープンソースで、Linux・Windows・macOS・Androidに対応。ご自身のディスクが必要です。',
     imageAlt: '島の上に描かれた Project Folder のロゴ',
   },
+  notFound: {
+    title: 'このページは存在しません',
+    text: 'リンクが古いか、間違っている可能性があります。島はいつもの場所にあります。',
+    home: 'トップページへ戻る',
+  },
   ui: {
     skip: '本文へ移動',
     menu: 'メニュー',

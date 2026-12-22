@@ -17,6 +17,11 @@ export const en: Catalog = {
     description: 'The whole story of the 1999 PlayStation creature-raising classic on its own engine, free and open source, for Linux, Windows, macOS and Android. You need your own disc.',
     imageAlt: 'Project Folder logo over an island',
   },
+  notFound: {
+    title: 'This page does not exist',
+    text: 'The link may be old or mistyped. The island is still where it always was.',
+    home: 'Back to the home page',
+  },
   ui: {
     skip: 'Skip to content',
     menu: 'Menu',

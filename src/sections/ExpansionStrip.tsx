@@ -11,7 +11,7 @@ export function ExpansionStrip() {
       <div className="strip-track" data-bleed>
         {expansions.map(({ id, titleKey, status, gallery }) => (
           <a key={id} className="strip-item" href={`#${id}`}>
-            <PictureImage picture={gallery[0]} sizes="(min-width: 760px) 32vw, 78vw" decorative />
+            <PictureImage picture={gallery[0]} sizes="(min-width: 700px) 32vw, 78vw" decorative />
             <span className="strip-label">
               <strong>{t(titleKey)}</strong>
               <StatusBadge status={status} overlay />

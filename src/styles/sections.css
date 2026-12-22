@@ -576,16 +576,20 @@ kbd {
   gap: 18px;
 }
 
+/* Too narrow for three cards: each system is a row with its button on the right. */
+@media (min-width: 560px) and (max-width: 999px) {
+  .downloads-grid .download {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 24px;
+  }
+
+  .downloads-grid details {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (min-width: 760px) {
-  .downloads-grid {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: start;
-  }
-
-  .downloads-grid.is-even {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .download.is-featured {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -669,6 +673,11 @@ kbd {
 
   .road li[data-state="now"]::before {
     border-top-style: dashed;
+  }
+
+  .downloads-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
   }
 
   .downloads-grid.is-even {
