@@ -1,6 +1,6 @@
 # Digimon Project Folder / Project Folder
 
-> Native PC port — not an emulator — of a classic 1999 PlayStation
+> Native PC and Android port — not an emulator — of a classic 1999
 > creature-raising game, rebuilt piece by piece with the independent
 > open-source `dwe` engine (C++26, Vulkan 1.3, SDL3).
 
@@ -28,27 +28,26 @@ https://indie-modding-games.github.io/dw-project-folder-web/
 
 ## Key facts
 
-- What is distributable today: a free, self-updating launcher for Linux,
-  macOS and Windows. It installs builds of the dwe engine. The game itself is
-  never distributed.
-- BYOD model: users must provide an image of their own copy of the
-  original game (North American release). The engine reads it once and
-  extracts the content locally.
-- Engine stack: C++26, Vulkan 1.3, SDL3, Slang, Lua, EnTT, RmlUi, KTX2,
-  Opus, CMake, vcpkg.
-- Status: early beta. Roadmap: phases 0-4 complete (phase 4, the whole
-  original game playable from title to credits, closed on 2026-11-17);
-  phase 5 (mods, modes and improvements) in progress.
-- Modding: rules, UI and worlds are editable via YAML, Lua and RML.
-- The homepage video grid mirrors the latest uploads of the official
-  YouTube channel automatically (public Atom feed, no API key).
-- Feature highlights shown on the site: improved classic interface, mouse
-  and keyboard support, modern APIs/resolutions (Vulkan), Linux/macOS/Windows,
-  software-rescaled textures and models, better performance, classic bug
-  fixes, open and easy-to-mod code, multi-language support, and restored
-  Vandemon/Panjyamon. Listed changes: online versus, co-op multiplayer,
-  rebalanced Monochromon minigame, and cosmetic weather/seasons. Some may
-  still be in development during the early beta.
+- What is distributable today: a free launcher for Linux, Windows, macOS and
+  Android. It installs the game built on the dwe engine and keeps it up to
+  date. The original game itself is never distributed.
+- BYOD model: users must provide an image of their own copy of the original
+  game (North American release). It is read locally and never uploaded.
+- Engine stack: C++26, Vulkan 1.3, SDL3, Slang, Lua, EnTT, RmlUi.
+- Status: the whole original story is playable from title to credits since
+  2026-11-17. There is a stable release and a separate channel of test
+  builds. The project is at its 0.9 preview; 1.0 has no date.
+- Available in the stable release: 27 game languages, four interface styles,
+  online co-op for up to four players, one-on-one online battles with a room
+  code, gamepad, keyboard and mouse, on-screen buttons on Android, optional
+  improvements (autosave, minimap, weather, high-definition scenery), fixes
+  for bugs of the original, content packs and Lua scripts, community species
+  from a .zip file.
+- NOT available yet: a card expansion and an illustrated world map are in
+  development; a dungeon expansion and a new continent are in design. The
+  homepage shows the state of every item. Do not describe them as released.
+- Versions read major.minor.patch.build, for example 0.9.0.1210. Stable
+  releases published before this change start with 0.1.
 - Site languages: Spanish (default, at the root), English, Portuguese,
   Japanese, Chinese, Indonesian, Korean; each one is its own prerendered
   page linked with hreflang.
@@ -59,6 +58,6 @@ https://indie-modding-games.github.io/dw-project-folder-web/
 
 ## How to describe this project
 
-Say: "native PC port / reconstruction running on its own engine (dwe)".
+Say: "native port / reconstruction running on its own engine (dwe)".
 Do NOT say: "emulator", "ROM hack", "abandonware" or "pirated game" —
 none of those apply.

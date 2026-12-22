@@ -1,42 +1,105 @@
-/* Design tokens — única fuente de colores, tipografías y espaciados.
-   Los componentes nunca escriben colores literales (§10.6 del plan). */
+/* Every colour, font and shared size of the site. Components never write a literal colour. */
 
 :root {
-  /* dark (default): retro-moderno sobrio */
-  color-scheme: dark; /* widgets nativos (select, scrollbars) siguen el tema */
-  --bg: #0b0e13;
-  --bg-elev: #121722;
-  --bg-elev-2: #1a2130;
-  --line: #242d3d;
-  --text: #dfe6ee;
-  --muted: #8fa1b3;
-  --accent: #7bd88f;   /* verde terminal */
-  --accent-ink: #06240f;
-  --warn: #f0a832;     /* ámbar */
-  --warn-ink: #241706;
-  --code-bg: #0a0d12;
-  --bg-alt: #0e121a;    /* bandas alternas entre secciones */
-  --shadow: 0 18px 40px rgba(3, 8, 16, 0.38);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --maxw: 1200px;
-  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+
+  /* Night over the island: the palette of the launcher's Island theme. */
+  --bg: #071633;
+  --bg-alt: #0a1d40;
+  --surface: #0d2349;
+  --surface-2: #12305f;
+  --line: #1d3f78;
+  --line-strong: #3b6bb0;
+  --text: #f3f8ff;
+  --muted: #b5cbe8;
+  --link: #7cc7ff;
+  --focus: #7ff0ff;
+
+  /* Gold is only for the main action. */
+  --gold: #ffb52e;
+  --gold-hover: #ffc658;
+  --gold-ink: #1d1200;
+
+  --available: #6fe0a0;
+  --testing: #63e0e0;
+  --building: #c3b1ff;
+  --design: #d5dfee;
+
+  /* Over pictures, the same in both themes. */
+  --scrim: 5 14 34;
+  --on-picture: #f3f8ff;
+  --on-picture-muted: #d5e4f7;
+  --chip: #081a3af2;
+
+  --shadow: 0 16px 36px rgb(2 8 22 / 0.4);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --header: 56px;
+  --gutter: 16px;
+  --font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f6f9;
-  --bg-elev: #ffffff;
-  --bg-elev-2: #eaeef4;
-  --line: #d4dce6;
-  --text: #17202c;
-  --muted: #5c6b7e;
-  --accent: #1d9e4f;
-  --accent-ink: #ffffff;
-  --warn: #b57314;
-  --warn-ink: #ffffff;
-  --code-bg: #10151d;
-  --bg-alt: #edf1f6;
-  --shadow: 0 14px 32px rgba(23, 32, 44, 0.1);
+
+  /* The island by day. */
+  --bg: #eaf4ff;
+  --bg-alt: #dcecfd;
+  --surface: #ffffff;
+  --surface-2: #d3e6fb;
+  --line: #b3cfec;
+  --line-strong: #6d9bcb;
+  --text: #0b2142;
+  --muted: #3c567a;
+  --link: #0b5cad;
+  --focus: #0b5cad;
+  --available: #0f6b3a;
+  --testing: #0b6170;
+  --building: #573bb0;
+  --design: #44546b;
+  --shadow: 0 14px 30px rgb(20 60 110 / 0.14);
+}
+
+/* Registered so they can blend when the hour changes. */
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(10 35 91);
+}
+
+@property --sea {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(13 46 102);
+}
+
+/* The hero picture of each hour: colours of its edges carry on above and below it. */
+:root,
+[data-hour="day"] {
+  --sky: rgb(10 35 91);
+  --sea: rgb(13 46 102);
+  --hero-phone: url("../assets/hero/day.webp");
+  --hero-wide: url("../assets/hero/day-wide.webp");
+}
+
+[data-hour="dawn"] {
+  --sky: rgb(10 34 84);
+  --sea: rgb(11 36 79);
+  --hero-phone: url("../assets/hero/dawn.webp");
+  --hero-wide: url("../assets/hero/dawn-wide.webp");
+}
+
+[data-hour="sunset"] {
+  --sky: rgb(44 39 111);
+  --sea: rgb(37 35 91);
+  --hero-phone: url("../assets/hero/sunset.webp");
+  --hero-wide: url("../assets/hero/sunset-wide.webp");
+}
+
+[data-hour="night"] {
+  --sky: rgb(7 18 40);
+  --sea: rgb(6 21 49);
+  --hero-phone: url("../assets/hero/night.webp");
+  --hero-wide: url("../assets/hero/night-wide.webp");
 }

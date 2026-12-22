@@ -1,21 +1,46 @@
-import heroLogo from '../assets/hero.webp'
+import dawn from '../assets/hero/dawn.webp'
+import dawnWide from '../assets/hero/dawn-wide.webp'
+import day from '../assets/hero/day.webp'
+import dayWide from '../assets/hero/day-wide.webp'
+import night from '../assets/hero/night.webp'
+import nightWide from '../assets/hero/night-wide.webp'
+import sunset from '../assets/hero/sunset.webp'
+import sunsetWide from '../assets/hero/sunset-wide.webp'
+import logo from '../assets/hero/logo.webp'
+import logoSmall from '../assets/hero/logo-640.webp'
 import { faq } from '../content/faq'
+import { LOGO_SIZES } from '../content/hero'
 import { links } from '../content/links'
-import { latestRelease } from '../content/release.generated'
-import { HREFLANG, LANGS, OG_LOCALE, langPath, translate, type Lang } from '../i18n/types'
+import { releaseSnapshot } from '../content/release.generated'
+import { HREFLANG, LANGS, OG_LOCALE, langPath, translate, type Lang, type TextKey } from '../i18n/types'
+import { formatVersion, recommended } from '../state/releaseSource.ts'
 
-export const SITE_ORIGIN = 'https://indie-modding-games.github.io'
+/** Public address. Canonical, hreflang, social and sitemap links always point here, wherever the copy is. */
+const SITE_BASE = '/dw-project-folder-web/'
+const SITE_URL = `https://indie-modding-games.github.io${SITE_BASE}`
 
-const BANNER = { path: 'banner.jpg', width: 1920, height: 640 }
+const PREVIEW = { path: 'og.jpg', width: 1200, height: 630 }
 
-const abs = (path: string) => SITE_ORIGIN + path
-export const pageUrl = (lang: Lang) => abs(langPath(lang))
+/** Phone and desktop picture of each hour; the inline script in index.html preloads the right one. */
+const heroPictures = {
+  dawn: [dawn, dawnWide],
+  day: [day, dayWide],
+  sunset: [sunset, sunsetWide],
+  night: [night, nightWide],
+}
+
+/** A copy served from another place (a preview) stays out of the search engines. */
+const isPublic = import.meta.env.BASE_URL === SITE_BASE
+
+const release = recommended(releaseSnapshot)
+
+export const pageUrl = (lang: Lang) => langPath(lang, SITE_URL)
 
 const attr = (v: string) =>
   v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 function jsonLd(lang: Lang): string {
-  const t = (key: string) => translate(lang, key)
+  const t = (key: TextKey) => translate(lang, key)
   const home = pageUrl('es')
   const org = `${home}#org`
   const graph = [
@@ -24,7 +49,7 @@ function jsonLd(lang: Lang): string {
       '@id': org,
       name: 'Indie Modding Games',
       url: home,
-      logo: abs(`${import.meta.env.BASE_URL}favicon.svg`),
+      logo: `${SITE_URL}favicon.svg`,
       sameAs: [links.github, links.youtube, links.discord, links.kofi, links.patreon],
     },
     {
@@ -42,13 +67,13 @@ function jsonLd(lang: Lang): string {
       '@id': `${home}#launcher`,
       name: 'Digimon Project Folder Launcher',
       applicationCategory: 'GameApplication',
-      operatingSystem: 'Linux, macOS, Windows',
+      operatingSystem: 'Linux, Windows, macOS, Android',
       url: pageUrl(lang),
-      downloadUrl: latestRelease?.url ?? links.releases,
-      ...(latestRelease ? { softwareVersion: latestRelease.tag.replace(/^v/, '') } : {}),
+      downloadUrl: release?.url ?? links.releases,
+      ...(release ? { softwareVersion: formatVersion(release.tag) } : {}),
       isAccessibleForFree: true,
       description: t('meta.description'),
-      image: abs(`${import.meta.env.BASE_URL}${BANNER.path}`),
+      image: SITE_URL + PREVIEW.path,
       author: { '@id': org },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
@@ -63,15 +88,15 @@ function jsonLd(lang: Lang): string {
       })),
     },
   ]
-  // `<` escapado: el JSON va dentro de un <script>.
+  // The JSON goes inside a <script>, so `<` is escaped.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 }
 
-/** <head> SEO completo de una página de idioma (lo inserta scripts/prerender.mjs). */
+/** SEO part of a language page's <head>; scripts/prerender.mjs puts it in. */
 export function renderHead(lang: Lang): string {
-  const t = (key: string) => attr(translate(lang, key))
+  const t = (key: TextKey) => attr(translate(lang, key))
   const url = pageUrl(lang)
-  const image = abs(`${import.meta.env.BASE_URL}${BANNER.path}`)
+  const image = SITE_URL + PREVIEW.path
   const alternates = LANGS.map(
     (l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`,
   )
@@ -81,12 +106,13 @@ export function renderHead(lang: Lang): string {
   return [
     `<title>${t('meta.title')}</title>`,
     `<meta name="description" content="${t('meta.description')}" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="robots" content="${isPublic ? 'index, follow, max-image-preview:large' : 'noindex'}" />`,
     `<link rel="canonical" href="${url}" />`,
     ...alternates,
     `<link rel="alternate" hreflang="x-default" href="${pageUrl('es')}" />`,
-    `<link rel="alternate" type="text/plain" href="${abs(`${import.meta.env.BASE_URL}llms.txt`)}" title="LLM notes" />`,
-    `<link rel="preload" as="image" href="${heroLogo}" fetchpriority="high" />`,
+    `<link rel="alternate" type="text/plain" href="${SITE_URL}llms.txt" title="LLM notes" />`,
+    `<script>window.heroPictures = ${JSON.stringify(heroPictures)}</script>`,
+    `<link rel="preload" as="image" href="${logo}" imagesrcset="${logoSmall} 640w, ${logo} 1040w" imagesizes="${LOGO_SIZES}" fetchpriority="high" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Digimon Project Folder" />`,
     `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
@@ -95,8 +121,8 @@ export function renderHead(lang: Lang): string {
     `<meta property="og:description" content="${t('meta.description')}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
-    `<meta property="og:image:width" content="${BANNER.width}" />`,
-    `<meta property="og:image:height" content="${BANNER.height}" />`,
+    `<meta property="og:image:width" content="${PREVIEW.width}" />`,
+    `<meta property="og:image:height" content="${PREVIEW.height}" />`,
     `<meta property="og:image:alt" content="${t('meta.imageAlt')}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${t('meta.title')}" />`,
@@ -107,7 +133,7 @@ export function renderHead(lang: Lang): string {
   ].join('\n    ')
 }
 
-/** sitemap.xml con las alternativas hreflang de cada página. */
+/** sitemap.xml with the hreflang alternatives of each page. */
 export function renderSitemap(lastmod: string): string {
   const alternates = LANGS.map(
     (l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`,

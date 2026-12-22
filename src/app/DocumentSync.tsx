@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from 'react'
-import { HREFLANG, langFromPath, langPath, translate } from '../i18n/types'
+import { HREFLANG, langFromPath, langPath, loadCatalog, siteRoot, translate } from '../i18n/types'
 import { PrefsContext, usePrefs } from '../state/prefs'
 
 /** Mirrors the prefs store onto <html>, the title, the description and the URL. */
@@ -18,8 +18,10 @@ export function DocumentSync() {
     document.title = translate(lang, 'meta.title')
     document.querySelector('meta[name="description"]')?.setAttribute('content', translate(lang, 'meta.description'))
 
-    const path = langPath(lang)
-    if (window.location.pathname !== path) {
+    const { pathname, protocol } = window.location
+    const path = langPath(lang, siteRoot(pathname))
+    // A page opened from the disk cannot rewrite its address; the text changes in place.
+    if (protocol !== 'file:' && pathname.replace(/index\.html$/, '') !== path) {
       const url = path + window.location.hash
       if (firstRun.current) history.replaceState(null, '', url)
       else history.pushState(null, '', url)
@@ -28,7 +30,10 @@ export function DocumentSync() {
   }, [lang])
 
   useEffect(() => {
-    const onPop = () => store?.setState({ lang: langFromPath(window.location.pathname) })
+    const onPop = () => {
+      const lang = langFromPath(window.location.pathname)
+      void loadCatalog(lang).then(() => store?.setState({ lang }))
+    }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [store])

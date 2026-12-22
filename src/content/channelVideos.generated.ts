@@ -8,6 +8,21 @@ export interface ChannelVideo {
 /** Últimos vídeos públicos del canal (más recientes primero). */
 export const channelVideos: ChannelVideo[] = [
   {
+    "id": "QRtjrthCqFE",
+    "title": "Digimon World Project Folder Multiplayer co-op online testeo de bugs",
+    "publishedAt": "2026-12-14T22:29:50+00:00"
+  },
+  {
+    "id": "lWxinG1vHiY",
+    "title": "Digimon World Multiplayer",
+    "publishedAt": "2026-12-10T02:49:25+00:00"
+  },
+  {
+    "id": "Xm13b0H_df8",
+    "title": "Ya es jugable, Digimon World Coop Multiplayer Online",
+    "publishedAt": "2026-12-10T00:56:55+00:00"
+  },
+  {
     "id": "fcmRCYy_oJg",
     "title": "Digimon World Project Folder Multiplayer co-op online testeo de bugs",
     "publishedAt": "2026-11-26T01:34:58+00:00"

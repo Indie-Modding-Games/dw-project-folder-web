@@ -1,0 +1,224 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--sky) 45%, var(--sea) 45%);
+  color: var(--on-picture);
+}
+
+.hero-art {
+  --art-top: 84px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--hero-phone) center var(--art-top) / auto 310px no-repeat;
+}
+
+/* The picture of the hour that ends; motion.css fades it over the new one. */
+.hero-leaving {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-image: var(--hero-phone);
+}
+
+/* Darkens only where the text sits. */
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--art-top) + 200px) 0 0;
+  background: linear-gradient(transparent, rgb(var(--scrim) / 0.82) 40%);
+}
+
+.hero-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Leaves the top of the next strip on the first screen. */
+  min-height: clamp(470px, calc(100svh - var(--header) - 128px), 640px);
+  padding-block: 18px 20px;
+}
+
+.hero-logo {
+  width: min(270px, 74%);
+  margin-inline: auto;
+  filter: drop-shadow(0 6px 14px rgb(var(--scrim) / 0.55));
+}
+
+.hero-copy {
+  display: grid;
+  gap: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.75rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgb(var(--scrim) / 0.7);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.hero-actions .btn {
+  flex: 1;
+  min-height: 54px;
+  font-size: 1.0625rem;
+}
+
+.hero-actions .hero-watch {
+  display: none;
+}
+
+.hero-note {
+  color: var(--on-picture-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.hero-bits i {
+  position: absolute;
+  top: calc(var(--art-top) + 120px);
+  left: calc(50% + var(--x));
+  width: var(--size, 6px);
+  aspect-ratio: 1;
+  background: #8fe9ff;
+  opacity: 0;
+}
+
+.hero-bits i:nth-child(1) { --x: -120px; --size: 7px; }
+.hero-bits i:nth-child(2) { --x: 96px; }
+.hero-bits i:nth-child(3) { --x: -64px; --size: 5px; }
+.hero-bits i:nth-child(4) { --x: 150px; --size: 8px; }
+.hero-bits i:nth-child(5) { --x: 30px; --size: 5px; }
+.hero-bits i:nth-child(6) { --x: -160px; }
+.hero-bits i:nth-child(7) { --x: 60px; --size: 7px; }
+
+@media (min-width: 900px) {
+  .hero {
+    background: var(--sea);
+  }
+
+  .hero-art {
+    --art-top: 60px;
+    background: var(--hero-wide) 64% center / cover no-repeat;
+  }
+
+  .hero-leaving {
+    background-image: var(--hero-wide);
+  }
+
+  .hero-art::after {
+    inset: 0;
+    background: linear-gradient(90deg, rgb(var(--scrim) / 0.8), rgb(var(--scrim) / 0.55) 34%, transparent 58%);
+  }
+
+  .hero-bits {
+    position: absolute;
+    left: 18%;
+    inset-block: 0;
+    width: 100%;
+  }
+
+  .hero-row {
+    justify-content: center;
+    gap: 26px;
+    min-height: clamp(480px, 62svh, 620px);
+    padding-block: 40px;
+  }
+
+  .hero-logo {
+    width: 440px;
+    margin: 0;
+  }
+
+  .hero-copy {
+    max-width: 33rem;
+    gap: 20px;
+  }
+
+  .hero-actions .btn {
+    flex: none;
+    padding-inline: 28px;
+  }
+
+  .hero-actions .hero-watch {
+    display: inline-flex;
+    border-color: rgb(255 255 255 / 0.45);
+    background: rgb(var(--scrim) / 0.6);
+    color: var(--on-picture);
+  }
+
+  .hero-note {
+    font-size: 1rem;
+  }
+}
+
+/* The three expansions right under the island. */
+
+.strip {
+  background: linear-gradient(var(--sea), var(--bg));
+}
+
+.strip-track {
+  display: flex;
+  gap: 12px;
+  padding: 4px var(--gutter) 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+
+.strip-item {
+  position: relative;
+  flex: 0 0 78%;
+  max-width: 420px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--on-picture);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.strip-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.strip-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 44px 12px 12px;
+  background: linear-gradient(transparent, rgb(var(--scrim) / 0.9) 60%);
+  line-height: 1.25;
+}
+
+@media (min-width: 760px) {
+  .strip-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: min(100%, calc(1180px + 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: 22px 8px;
+  }
+
+  .strip-item {
+    max-width: none;
+  }
+
+  .strip-label {
+    padding-inline: 16px;
+    font-size: 1.125rem;
+  }
+}

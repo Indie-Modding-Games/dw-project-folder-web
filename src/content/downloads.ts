@@ -1,85 +1,77 @@
-import { links } from './links'
-import type { IconName } from '../ui/Icon'
+import type { ListKey, TextKey } from '../i18n/types'
+import type { IconName } from '../ui/icons'
 
-export type ReleaseStatus = 'available' | 'coming-soon'
+export type PlatformId = 'linux' | 'windows' | 'macos' | 'android'
 
-export type PlatformId = 'linux' | 'macos' | 'windows'
-
-/** Una opción de descarga dentro de una plataforma (p. ej. AppImage, .deb, .dmg, .pkg). */
+/** One download of a platform (AppImage, .deb, .dmg…). */
 export interface DownloadFormat {
-  /** Etiqueta visible del botón: nombre de formato técnico, no se traduce. */
+  /** Technical name of the format; not translated. */
   label: string
-  /**
-   * Fuentes regex ordenadas por prioridad, probadas (case-insensitive) contra el `name`
-   * de los assets del último release. La primera coincidencia da esta opción; si ninguna
-   * coincide (formato aún no publicado), la opción no se muestra.
-   */
-  patterns: string[]
+  /** Matched against the release's file names. A format the release lacks is not shown. */
+  pattern: RegExp
 }
 
-/** Contrato único por plataforma: Linux, macOS y Windows usan el mismo card (LSP, §10.3). */
-export interface PlatformRelease {
+export interface Platform {
   id: PlatformId
-  osKey: string
+  name: string
   icon: IconName
-  status: ReleaseStatus
-  /** URL de reserva (página de releases) mientras la API resuelve o si falla. */
-  url: string
-  fileName: string
-  /** Opciones de descarga que esta plataforma intenta ofrecer desde la API. */
+  /** First match is the main button, the rest are alternatives. */
   formats: DownloadFormat[]
-  /** Clave del catálogo con la lista de requisitos (tArr). */
-  reqsKey: string
-  /** Clave del catálogo con el cómo se ejecuta. */
-  howtoKey: string
+  /** What to do the first time it opens. */
+  firstRunKey: TextKey
+  requirementsKey: ListKey
 }
 
-export const releases: PlatformRelease[] = [
+export const platforms: Platform[] = [
   {
     id: 'linux',
-    osKey: 'Linux',
+    name: 'Linux',
     icon: 'linux',
-    status: 'available',
-    url: links.releases,
-    fileName: 'dwe-launcher …amd64.AppImage',
-    // Dos instaladores de launcher reales hoy: AppImage portable y paquete .deb.
     formats: [
-      { label: 'AppImage', patterns: ['\\.AppImage$'] },
-      { label: '.deb', patterns: ['\\.deb$'] },
+      { label: 'AppImage', pattern: /\.AppImage$/i },
+      { label: '.deb', pattern: /\.deb$/i },
     ],
-    reqsKey: 'downloads.linuxReqs',
-    howtoKey: 'downloads.linuxHowto',
-  },
-  {
-    id: 'macos',
-    osKey: 'macOS',
-    icon: 'apple',
-    status: 'available',
-    url: links.releases,
-    fileName: 'dwe-launcher …universal.dmg',
-    // .dmg universal hoy; .pkg se muestra automáticamente cuando la CI lo publique;
-    // el bundle .app empaquetado en tar.gz como opción avanzada.
-    formats: [
-      { label: '.dmg', patterns: ['\\.dmg$'] },
-      { label: '.pkg', patterns: ['\\.pkg$', 'macos.*\\.pkg$'] },
-      { label: '.app (tar.gz)', patterns: ['launcher\\.app\\.tar\\.gz$'] },
-    ],
-    reqsKey: 'downloads.macosReqs',
-    howtoKey: 'downloads.macosHowto',
+    firstRunKey: 'downloads.linuxFirstRun',
+    requirementsKey: 'downloads.linuxReqs',
   },
   {
     id: 'windows',
-    osKey: 'Windows',
+    name: 'Windows',
     icon: 'windows',
-    status: 'available',
-    url: links.releases,
-    fileName: 'dwe-launcher …x64-setup.exe',
-    // Instalador .exe del launcher; .zip portable como segunda opción si se publica.
     formats: [
-      { label: 'Installer .exe', patterns: ['-setup\\.exe$', '\\.exe$'] },
-      { label: '.zip', patterns: ['windows.*\\.zip$', 'win.*\\.zip$'] },
+      { label: '.exe', pattern: /-setup\.exe$/i },
+      { label: '.zip', pattern: /win.*\.zip$/i },
     ],
-    reqsKey: 'downloads.windowsReqs',
-    howtoKey: 'downloads.windowsHowto',
+    firstRunKey: 'downloads.windowsFirstRun',
+    requirementsKey: 'downloads.windowsReqs',
   },
+  {
+    id: 'macos',
+    name: 'macOS',
+    icon: 'apple',
+    formats: [
+      { label: '.dmg', pattern: /\.dmg$/i },
+      { label: '.pkg', pattern: /\.pkg$/i },
+      { label: '.app.tar.gz', pattern: /\.app\.tar\.gz$/i },
+    ],
+    firstRunKey: 'downloads.macosFirstRun',
+    requirementsKey: 'downloads.macosReqs',
+  },
+  {
+    id: 'android',
+    name: 'Android',
+    icon: 'android',
+    formats: [
+      { label: '.apk', pattern: /android-arm64\.apk$/i },
+      { label: '.apk x86_64', pattern: /android-x86_64\.apk$/i },
+    ],
+    firstRunKey: 'downloads.androidFirstRun',
+    requirementsKey: 'downloads.androidReqs',
+  },
+]
+
+export const steps: { titleKey: TextKey; bodyKey: TextKey }[] = [
+  { titleKey: 'downloads.step1Title', bodyKey: 'downloads.step1Body' },
+  { titleKey: 'downloads.step2Title', bodyKey: 'downloads.step2Body' },
+  { titleKey: 'downloads.step3Title', bodyKey: 'downloads.step3Body' },
 ]

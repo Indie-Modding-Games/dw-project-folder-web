@@ -1,0 +1,225 @@
+.mosaic {
+  display: grid;
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.tile p {
+  color: var(--muted);
+}
+
+.tile-text {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px 14px;
+}
+
+.tile > .picture-button,
+.tile .switcher-stage {
+  border-radius: 0;
+}
+
+.tile-story img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.tile-story .illustration-label {
+  top: 10px;
+  bottom: auto;
+}
+
+.tile-skins .segmented {
+  margin-inline: 12px;
+}
+
+.tile-languages {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+}
+
+.tile-languages {
+  position: relative;
+}
+
+.tile-languages summary {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+}
+
+.language-list {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.features {
+  display: grid;
+  gap: 12px 32px;
+  margin-top: 20px;
+}
+
+.features li {
+  display: flex;
+  gap: 12px;
+}
+
+.features svg {
+  margin-top: 1px;
+  color: var(--link);
+}
+
+.features h3 {
+  font-size: 1.0625rem;
+}
+
+.features p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* On a phone the launcher is a row, so what is coming starts sooner. */
+@media (max-width: 759px) {
+  .tile-launcher {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: center;
+  }
+
+  .tile-story h3 {
+    position: absolute;
+    left: 16px;
+    bottom: 100%;
+    margin-bottom: 8px;
+    color: var(--on-picture);
+    text-shadow: 0 1px 10px rgb(var(--scrim)), 0 0 3px rgb(var(--scrim));
+  }
+
+  .tile-story .tile-text {
+    position: relative;
+  }
+
+  .tile-story::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 2 / 1;
+    background: linear-gradient(transparent 45%, rgb(var(--scrim) / 0.85));
+  }
+
+  .tile-launcher .picture-button,
+  .tile-launcher img {
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+}
+
+@media (min-width: 760px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 32px;
+    margin-top: 28px;
+  }
+
+  .features p {
+    margin-top: 3px;
+    font-size: 1rem;
+    line-height: inherit;
+  }
+
+  .mosaic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile-story,
+  .tile-languages {
+    grid-column: 1 / -1;
+  }
+
+  .tile-story {
+    aspect-ratio: 16 / 8;
+  }
+
+  .tile-story .tile-text {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 72px 24px 22px;
+    background: linear-gradient(transparent, rgb(var(--scrim) / 0.92) 62%);
+    color: var(--on-picture);
+  }
+
+  .tile-story > img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .tile-story h3 {
+    font-size: 1.75rem;
+  }
+
+  .tile-story p {
+    color: var(--on-picture-muted);
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 36px;
+  }
+
+  .mosaic {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+
+  .tile-story {
+    grid-column: span 8;
+    aspect-ratio: auto;
+    min-height: 440px;
+  }
+
+  .tile-story > img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tile-languages {
+    grid-column: span 4;
+    padding: 24px;
+  }
+
+  .tile-launcher,
+  .tile-skins {
+    grid-column: span 6;
+  }
+
+  .tile-launcher > .picture-button > img,
+  .tile-skins .switcher-layer img {
+    aspect-ratio: 1060 / 700;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .tile-text {
+    padding: 18px 22px 22px;
+  }
+}

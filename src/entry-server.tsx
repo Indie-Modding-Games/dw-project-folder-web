@@ -1,13 +1,15 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './app/App'
-import { HREFLANG, LANGS, langPath, type Lang } from './i18n/types'
+import { HREFLANG, LANGS, loadCatalog, type Lang } from './i18n/types'
 import { createPrefsStore } from './state/prefs'
 
 export { renderHead, renderSitemap } from './seo/head'
-export { HREFLANG, LANGS, langPath }
+export { HREFLANG, LANGS }
 
-/** HTML de la página de un idioma; el cliente lo hidrata con un store creado desde la URL. */
+await Promise.all(LANGS.map(loadCatalog))
+
+/** HTML of one language's page; the browser hydrates it with a store built from the URL. */
 export function render(lang: Lang): string {
   return renderToString(
     <StrictMode>

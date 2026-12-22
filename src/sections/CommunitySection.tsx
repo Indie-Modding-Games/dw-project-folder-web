@@ -1,50 +1,79 @@
-import { links } from '../content/links'
+import { donations, repositories } from '../content/community'
+import { docsUrl, links } from '../content/links'
+import { project } from '../content/project'
 import { useI18n } from '../i18n/context'
 import { Button } from '../ui/Button'
-import { Card } from '../ui/Card'
-import { Icon, type IconName } from '../ui/Icon'
+import { ExternalLink } from '../ui/ExternalLink'
+import { Icon } from '../ui/Icon'
 import { SectionTitle } from '../ui/SectionTitle'
 
-const CARDS: { icon: IconName; titleKey: string; bodyKey: string; ctaKey?: string; href?: string }[] = [
-  { icon: 'discord', titleKey: 'community.discordTitle', bodyKey: 'community.discordBody', ctaKey: 'community.discordCta', href: links.discord },
-  { icon: 'bug', titleKey: 'community.bugsTitle', bodyKey: 'community.bugsBody', ctaKey: 'community.bugsCta', href: links.discord },
-  { icon: 'book', titleKey: 'community.docsTitle', bodyKey: 'community.docsBody', ctaKey: 'community.docsCta', href: links.docs },
-]
-
-/** Discord, reporte de bugs (vía Discord) y documentación técnica. */
+/** Discord first, then bug reports, docs and code; donations close the page quietly. */
 export function CommunitySection() {
-  const { t } = useI18n()
+  const { t, tArr, lang } = useI18n()
   return (
     <section className="section" id="community">
       <div className="container">
-        <SectionTitle
-          id="community"
-          eyebrow={t('community.eyebrow')}
-          title={t('community.title')}
-          subtitle={t('community.subtitle')}
-        />
-        <div className="grid grid-3">
-          {CARDS.map((card) => (
-            <Card
-              key={card.titleKey}
-              className="community-card"
-              eyebrow={
-                <span className="feature-icon">
-                  <Icon name={card.icon} size={20} />
-                </span>
-              }
-              title={t(card.titleKey)}
-              footer={
-                card.ctaKey && card.href ? (
-                  <Button href={card.href} external size="sm" variant="ghost">
-                    {t(card.ctaKey)}
+        <SectionTitle title={t('community.title')} subtitle={t('community.subtitle')} />
+        <div className="community">
+          <article className="community-discord">
+            <Icon name="discord" size={56} />
+            <h3>{t('community.discordTitle')}</h3>
+            <p>{t('community.discordBody')}</p>
+            <Button href={links.discord} external>
+              {t('community.discordCta')}
+            </Button>
+          </article>
+          <article className="community-bugs">
+            <kbd aria-hidden="true">F12</kbd>
+            <h3>{t('community.bugsTitle')}</h3>
+            <p>{t('community.bugsBody')}</p>
+            <ExternalLink href={links.issues}>{t('community.bugsCta')}</ExternalLink>
+          </article>
+          <article className="community-docs">
+            <Icon name="book" size={32} />
+            <h3>{t('community.docsTitle')}</h3>
+            <p>{t('community.docsBody')}</p>
+            <ExternalLink href={docsUrl(lang)}>{t('community.docsCta')}</ExternalLink>
+          </article>
+          <article className="community-code">
+            <h3>{t('community.codeTitle')}</h3>
+            <p>{t('community.codeBody')}</p>
+            <ul className="repo-list">
+              {repositories.map(({ name, bodyKey, href }) => (
+                <li key={name}>
+                  <ExternalLink href={href}>{name}</ExternalLink>
+                  <span>{t(bodyKey)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="techs">
+              {t('community.techsLabel')} {project.techs.join(' · ')}
+            </p>
+          </article>
+        </div>
+        <div className="support">
+          <div>
+            <h3>{t('community.supportTitle')}</h3>
+            <p>{t('community.supportBody')}</p>
+            <ul className="support-options">
+              {donations.map(({ icon, bodyKey, ctaKey, href }) => (
+                <li key={ctaKey}>
+                  <Button href={href} external variant="ghost" icon={icon}>
+                    {t(ctaKey)}
                   </Button>
-                ) : null
-              }
-            >
-              <p className="card-text">{t(card.bodyKey)}</p>
-            </Card>
-          ))}
+                  <span>{t(bodyKey)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>{t('community.otherTitle')}</h3>
+            <ul className="support-other">
+              {tArr('community.other').map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
