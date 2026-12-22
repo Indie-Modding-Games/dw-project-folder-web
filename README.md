@@ -1,7 +1,7 @@
 # Project Folder website
 
 The public page of Project Folder, served at
-<https://indie-modding-games.github.io/dw-project-folder-web/>. React, TypeScript and Vite; every language is
+<https://project-folder.com/>. React, TypeScript and Vite; every language is
 prerendered to plain HTML and works without JavaScript.
 
 ## Run it
@@ -13,7 +13,7 @@ pnpm install
 pnpm dev       # development server
 pnpm lint
 pnpm build     # final site in dist/
-pnpm preview   # serves dist/ at http://localhost:4173/dw-project-folder-web/
+pnpm preview   # serves dist/ at http://localhost:4173/
 ```
 
 `SITE_BASE=./ pnpm build` makes a copy that works from any folder, even opened straight from the disk. It asks search

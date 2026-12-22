@@ -16,8 +16,8 @@ import { HREFLANG, LANGS, OG_LOCALE, langPath, translate, type Lang, type TextKe
 import { formatVersion, recommended } from '../state/releaseSource.ts'
 
 /** Public address. Canonical, hreflang, social and sitemap links always point here, wherever the copy is. */
-const SITE_BASE = '/dw-project-folder-web/'
-const SITE_URL = `https://indie-modding-games.github.io${SITE_BASE}`
+const SITE_BASE = '/'
+const SITE_URL = `https://project-folder.com${SITE_BASE}`
 
 const PREVIEW = { path: 'og.jpg', width: 1200, height: 630 }
 

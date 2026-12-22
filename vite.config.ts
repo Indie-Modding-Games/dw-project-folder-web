@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-/** GitHub Pages serves this repository from /dw-project-folder-web/. */
-const PUBLIC_BASE = '/dw-project-folder-web/'
+/** GitHub Pages serves this repository from the root of project-folder.com. */
+const PUBLIC_BASE = '/'
 
 /** Stands for the site's folder in the prerendered HTML; scripts/prerender.mjs replaces it. */
 const PORTABLE_BASE = '/__site__/'

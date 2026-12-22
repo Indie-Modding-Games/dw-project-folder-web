@@ -1,4 +1,4 @@
-# robots.txt — Project Folder (https://indie-modding-games.github.io/dw-project-folder-web/)
+# robots.txt — Project Folder (https://project-folder.com/)
 
 User-agent: *
 Allow: /
@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://indie-modding-games.github.io/dw-project-folder-web/sitemap.xml
+Sitemap: https://project-folder.com/sitemap.xml
