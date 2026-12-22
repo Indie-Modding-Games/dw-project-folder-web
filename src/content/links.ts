@@ -6,7 +6,7 @@ export const links = {
   // API de GitHub para resolver el launcher del último release (excluye drafts; ver §useLatestRelease).
   releaseApi: 'https://api.github.com/repos/Indie-Modding-Games/dw-engine/releases',
   docs: 'https://indie-modding-games.github.io/dw-engine/',
-  discord: 'https://discord.gg/CzYCB4MgZ',
+  discord: 'https://discord.gg/MyJ2tMvZym',
   youtube: 'https://www.youtube.com/@DigimonWorldProjectFolder',
   kofi: 'https://ko-fi.com/indiemoddinggames',
   patreon: 'https://www.patreon.com/cw/IndieModdingGames',

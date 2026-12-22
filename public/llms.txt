@@ -21,7 +21,7 @@ https://indie-modding-games.github.io/dw-project-folder-web/
 - Engine documentation: https://indie-modding-games.github.io/dw-engine/
 - Releases (launcher builds): https://github.com/Indie-Modding-Games/dw-engine/releases
 - Site in other languages: /en/, /pt/, /ja/, /zh/, /id/, /ko/ under the homepage (Spanish is the root)
-- Discord: https://discord.gg/CzYCB4MgZ
+- Discord: https://discord.gg/MyJ2tMvZym
 - YouTube: https://www.youtube.com/@DigimonWorldProjectFolder
 - Ko-fi: https://ko-fi.com/indiemoddinggames
 - Patreon: https://www.patreon.com/cw/IndieModdingGames
