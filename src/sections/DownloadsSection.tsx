@@ -28,6 +28,14 @@ export function DownloadsSection() {
           ) : null}
         </SectionTitle>
 
+        <div className="downloads-disc">
+          <Icon name="disc" size={44} />
+          <div>
+            <h3>{t('downloads.discTitle')}</h3>
+            <p>{t('downloads.discBody')}</p>
+          </div>
+        </div>
+
         {visitor === 'unsupported' ? (
           <div className="downloads-phone">
             <div>
