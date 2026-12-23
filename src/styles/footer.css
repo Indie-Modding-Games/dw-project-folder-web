@@ -140,7 +140,11 @@
   text-decoration: none;
 }
 
-/* The mark never wraps alone to the next line. */
+/* The mark never wraps alone to the next line, and the text leaves room for it. */
+.footer-map a:has(.new-tab) {
+  padding-inline-end: 22px;
+}
+
 .footer-map .new-tab {
   position: absolute;
   margin-top: 5px;

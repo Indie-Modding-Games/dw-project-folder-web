@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './app/App'
-import { HREFLANG, LANGS, loadCatalog, type Lang } from './i18n/types'
+import { LANGS, LANGUAGES, loadCatalog, type Lang } from './i18n/types'
 import { createPrefsStore } from './state/prefs'
 
 export { renderHead, renderSitemap } from './seo/head'
 export { renderNotFound } from './seo/notFound'
-export { HREFLANG, LANGS }
+export { LANGS, LANGUAGES }
 
 await Promise.all(LANGS.map(loadCatalog))
 

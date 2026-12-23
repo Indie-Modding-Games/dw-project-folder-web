@@ -115,7 +115,7 @@ export const en: Catalog = {
     baseMapsTitle: 'Original maps redrawn',
     baseMapsBody: 'The same maps with new art. Only a concept for now.',
     artNote: 'Finished art of maps we are working on. It may change.',
-    townTitle: 'The same town at three hours',
+    townTitle: 'The same town at three times of day',
     mapPan: 'Swipe the map to look around',
   },
   roadmap: {

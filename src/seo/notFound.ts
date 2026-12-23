@@ -1,7 +1,8 @@
 import dawn from '../assets/hero/dawn.webp'
 import dawnWide from '../assets/hero/dawn-wide.webp'
 import logo from '../assets/hero/logo-640.webp'
-import { HREFLANG, LANGS, langPath, translate } from '../i18n/types'
+import { matchLang } from '../i18n/detect'
+import { LANGS, LANGUAGES, langPath, translate } from '../i18n/types'
 
 /**
  * 404.html: one file for every missing address, so it carries all the languages and shows the one of the
@@ -9,7 +10,7 @@ import { HREFLANG, LANGS, langPath, translate } from '../i18n/types'
  */
 export function renderNotFound(): string {
   const blocks = LANGS.map((lang) => {
-    const code = HREFLANG[lang]
+    const code = LANGUAGES[lang].tag
     return `<section lang="${code}" data-lang="${lang}"${lang === 'es' ? '' : ' hidden'}>
         <h1>${translate(lang, 'notFound.title')}</h1>
         <p>${translate(lang, 'notFound.text')}</p>
@@ -60,7 +61,8 @@ export function renderNotFound(): string {
         var blocks = [].slice.call(document.querySelectorAll('[data-lang]'))
         var saved
         try { saved = (JSON.parse(localStorage.getItem('dwe-prefs')).state || {}).preferredLang } catch (e) {}
-        var wanted = [location.pathname.split('/')[1], saved].concat((navigator.languages || []).map(function (l) { return l.slice(0, 2) }), 'en')
+        var matchLang = ${matchLang}
+        var wanted = [location.pathname.split('/')[1], saved, matchLang(navigator.languages || [], ${JSON.stringify(LANGS)}), 'en']
         for (var i = 0; i < wanted.length; i++) {
           var found = blocks.filter(function (b) { return b.dataset.lang === wanted[i] })[0]
           if (!found) continue

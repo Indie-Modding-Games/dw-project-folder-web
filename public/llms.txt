@@ -20,7 +20,7 @@ https://project-folder.com/
 - Engine repository: https://github.com/Indie-Modding-Games/dw-engine
 - Engine documentation: https://indie-modding-games.github.io/dw-engine/
 - Releases (launcher builds): https://github.com/Indie-Modding-Games/dw-engine/releases
-- Site in other languages: /en/, /pt/, /ja/, /zh/, /id/, /ko/ under the homepage (Spanish is the root)
+- Site in other languages: /en/, /fr/, /de/, /ja/ and 22 more folders under the homepage (Spanish is the root); see sitemap.xml
 - Discord: https://discord.gg/MyJ2tMvZym
 - YouTube: https://www.youtube.com/@DigimonWorldProjectFolder
 - Ko-fi: https://ko-fi.com/indiemoddinggames
@@ -48,9 +48,9 @@ https://project-folder.com/
   homepage shows the state of every item. Do not describe them as released.
 - Versions read major.minor.patch.build, for example 0.9.0.1210. Stable
   releases published before this change start with 0.1.
-- Site languages: Spanish (default, at the root), English, Portuguese,
-  Japanese, Chinese, Indonesian, Korean; each one is its own prerendered
-  page linked with hreflang.
+- Site languages: the same 27 as the game, Spanish at the root; each one is
+  its own prerendered page linked with hreflang. A visitor's first visit to
+  the root opens the page of their browser's language or country.
 - Legal: independent, non-commercial fan project. Not affiliated with,
   sponsored or endorsed by the original rights holders. All trademarks
   belong to their respective owners. No game content is hosted or

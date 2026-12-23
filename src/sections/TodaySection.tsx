@@ -1,8 +1,9 @@
 import { PictureButton } from '../components/PictureButton'
 import { PictureSwitcher } from '../components/PictureSwitcher'
 import { StatusBadge } from '../components/StatusBadge'
-import { gameLanguages, launcherPicture, skins, storyPicture, todayFeatures } from '../content/today'
+import { launcherPicture, skins, storyPicture, todayFeatures } from '../content/today'
 import { useI18n } from '../i18n/context'
+import { LANGUAGES } from '../i18n/types'
 import { Icon } from '../ui/Icon'
 import { IllustrationLabel } from '../ui/IllustrationLabel'
 import { PictureImage } from '../ui/PictureImage'
@@ -33,7 +34,7 @@ export function TodaySection() {
             <details className="fold">
               <summary>{t('today.languagesAll')}</summary>
               <ul className="language-list">
-                {gameLanguages.map(({ tag, name }) => (
+                {Object.values(LANGUAGES).map(({ tag, name }) => (
                   <li key={tag} lang={tag}>
                     {name}
                   </li>

@@ -12,7 +12,8 @@ import { faq } from '../content/faq'
 import { LOGO_SIZES } from '../content/hero'
 import { links } from '../content/links'
 import { releaseSnapshot } from '../content/release.generated'
-import { HREFLANG, LANGS, OG_LOCALE, langPath, translate, type Lang, type TextKey } from '../i18n/types'
+import { COUNTRY_LANG, matchLang } from '../i18n/detect'
+import { LANGS, LANGUAGES, langPath, translate, type Lang, type TextKey } from '../i18n/types'
 import { formatVersion, recommended } from '../state/releaseSource.ts'
 
 /** Public address. Canonical, hreflang, social and sitemap links always point here, wherever the copy is. */
@@ -31,6 +32,9 @@ const heroPictures = {
 
 /** A copy served from another place (a preview) stays out of the search engines. */
 const isPublic = import.meta.env.BASE_URL === SITE_BASE
+
+/** What the inline script of index.html needs to send a visitor of the root page to their language. */
+const languageData = `window.siteLangs = ${JSON.stringify(LANGS)}; window.countryLang = ${JSON.stringify(COUNTRY_LANG)}; window.matchLang = ${matchLang}`
 
 const release = recommended(releaseSnapshot)
 
@@ -58,7 +62,7 @@ function jsonLd(lang: Lang): string {
       url: pageUrl(lang),
       name: 'Digimon Project Folder',
       alternateName: ['Digimon World Project Folder', 'Project Folder'],
-      inLanguage: HREFLANG[lang],
+      inLanguage: LANGUAGES[lang].tag,
       description: t('meta.description'),
       publisher: { '@id': org },
     },
@@ -80,7 +84,7 @@ function jsonLd(lang: Lang): string {
     {
       '@type': 'FAQPage',
       '@id': `${pageUrl(lang)}#faq`,
-      inLanguage: HREFLANG[lang],
+      inLanguage: LANGUAGES[lang].tag,
       mainEntity: faq.map((item) => ({
         '@type': 'Question',
         name: t(item.q),
@@ -98,10 +102,10 @@ export function renderHead(lang: Lang): string {
   const url = pageUrl(lang)
   const image = SITE_URL + PREVIEW.path
   const alternates = LANGS.map(
-    (l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`,
+    (l) => `<link rel="alternate" hreflang="${LANGUAGES[l].tag}" href="${pageUrl(l)}" />`,
   )
   const localeAlternates = LANGS.filter((l) => l !== lang).map(
-    (l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}" />`,
+    (l) => `<meta property="og:locale:alternate" content="${LANGUAGES[l].og}" />`,
   )
   return [
     `<title>${t('meta.title')}</title>`,
@@ -112,10 +116,11 @@ export function renderHead(lang: Lang): string {
     `<link rel="alternate" hreflang="x-default" href="${pageUrl('es')}" />`,
     `<link rel="alternate" type="text/plain" href="${SITE_URL}llms.txt" title="LLM notes" />`,
     `<script>window.heroPictures = ${JSON.stringify(heroPictures)}</script>`,
+    ...(lang === 'es' ? [`<script>${languageData}</script>`] : []),
     `<link rel="preload" as="image" href="${logo}" imagesrcset="${logoSmall} 640w, ${logo} 1040w" imagesizes="${LOGO_SIZES}" fetchpriority="high" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Digimon Project Folder" />`,
-    `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
+    `<meta property="og:locale" content="${LANGUAGES[lang].og}" />`,
     ...localeAlternates,
     `<meta property="og:title" content="${t('meta.title')}" />`,
     `<meta property="og:description" content="${t('meta.description')}" />`,
@@ -136,7 +141,7 @@ export function renderHead(lang: Lang): string {
 /** sitemap.xml with the hreflang alternatives of each page. */
 export function renderSitemap(lastmod: string): string {
   const alternates = LANGS.map(
-    (l) => `    <xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${pageUrl(l)}" />`,
+    (l) => `    <xhtml:link rel="alternate" hreflang="${LANGUAGES[l].tag}" href="${pageUrl(l)}" />`,
   ).join('\n')
   const urls = LANGS.map(
     (lang) => `  <url>
