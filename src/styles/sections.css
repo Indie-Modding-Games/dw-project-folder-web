@@ -112,6 +112,31 @@
   gap: 8px;
 }
 
+.downloads-disc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.downloads-disc svg {
+  color: var(--gold);
+}
+
+.downloads-disc h3 {
+  font-size: 1.125rem;
+}
+
+.downloads-disc p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
 .downloads-grid {
   display: grid;
   gap: 14px;

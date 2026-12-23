@@ -22,6 +22,7 @@ export type IconName =
   | 'close'
   | 'menu'
   | 'android'
+  | 'disc'
   | 'flask'
   | 'gamepad'
   | 'pencil'
@@ -50,6 +51,7 @@ export const ICONS: Record<IconName, Glyph> = {
   external: { d: 'M14 5h5v5M19 5l-8.5 8.5M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5', stroke: true },
   play: { d: 'M8 5.5v13l11-6.5z' },
   copy: { d: 'M9 8h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM5 15V5a1 1 0 0 1 1-1h8', stroke: true },
+  disc: { d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M12 6a6 6 0 0 1 6 6', stroke: true },
   check: { d: 'M5 12.5l4.5 4.5L19 7.5', stroke: true },
   sun: { d: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8', stroke: true },
   moon: { d: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z' },
