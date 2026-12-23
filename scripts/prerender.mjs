@@ -31,7 +31,7 @@ function makePortable(html, depth) {
 for (const lang of ssr.LANGS) {
   // Replacer functions: the rendered markup may contain `$` sequences.
   const html = template
-    .replace(/<html lang="[^"]*"/, () => `<html lang="${ssr.HREFLANG[lang]}"`)
+    .replace(/<html lang="[^"]*"/, () => `<html lang="${ssr.LANGUAGES[lang].tag}"`)
     .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, () => ssr.renderHead(lang))
     .replace('<div id="root"></div>', () => `<div id="root">${ssr.render(lang)}</div>`)
   const isRoot = lang === 'es'

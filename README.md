@@ -41,9 +41,13 @@ real state: `testing`, `building` or `design`. Move an item when a release has i
 
 ## Languages
 
-Spanish is the source and lives at `/`; the others have their own folder (`/en/`, `/ja/`…). TypeScript fails the build if
-a language misses a text. To add one, copy `src/i18n/en.ts`, then register it in `src/i18n/types.ts` and in
-`src/components/LanguageSwitcher.tsx`.
+The same 27 as the game. Spanish is the source and lives at `/`; the others have their own folder (`/en/`, `/ja/`…). The
+build fails if a language misses a text (`node scripts/check-i18n.mjs`). To add one, copy `src/i18n/en.ts`, register it in
+`src/i18n/types.ts` and give it its countries in `src/i18n/detect.ts`.
+
+The root page sends a new visitor to their language: the browser's or, when that is English or one we lack, the one of
+the country (Cloudflare's `/cdn-cgi/trace`), and English anywhere else. A language picked by hand is remembered in the
+browser and always wins. Pages in a folder never redirect.
 
 ## Releases and videos
 

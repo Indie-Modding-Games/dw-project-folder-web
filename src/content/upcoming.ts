@@ -81,17 +81,17 @@ export const titleHours: PictureOption[] = [
 export const worldMap = {
   titleKey: 'next.mapTitle',
   bodyKey: 'next.mapBody',
-  status: 'building',
+  status: 'testing',
   picture: illustration('world-map', 'pictures.worldMap', 1600, 1000, 960),
 } as const
 
-export const titleScreen: UpcomingItem = { titleKey: 'next.hoursTitle', bodyKey: 'next.hoursBody', status: 'building' }
+export const titleScreen: UpcomingItem = { titleKey: 'next.hoursTitle', bodyKey: 'next.hoursBody', status: 'testing' }
 
 export const looks: (UpcomingItem & { picture: Picture })[] = [
   {
     titleKey: 'next.iconsTitle',
     bodyKey: 'next.iconsBody',
-    status: 'building',
+    status: 'testing',
     picture: picture('icons', 'pictures.icons', 604, 340),
   },
   {
@@ -105,7 +105,7 @@ export const looks: (UpcomingItem & { picture: Picture })[] = [
 export const smallerItems: UpcomingItem[] = [
   { titleKey: 'next.motionTitle', bodyKey: 'next.motionBody', status: 'testing' },
   { titleKey: 'next.techniquesTitle', bodyKey: 'next.techniquesBody', status: 'testing' },
-  { titleKey: 'next.classicTitle', bodyKey: 'next.classicBody', status: 'building' },
+  { titleKey: 'next.classicTitle', bodyKey: 'next.classicBody', status: 'testing' },
   { titleKey: 'next.togetherTitle', bodyKey: 'next.togetherBody', status: 'building' },
   { titleKey: 'next.baseMapsTitle', bodyKey: 'next.baseMapsBody', status: 'design' },
 ]

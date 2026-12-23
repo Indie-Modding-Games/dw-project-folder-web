@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react'
-import { LANGS, loadCatalog, translate, type Lang } from '../i18n/types'
+import { matchLang } from '../i18n/detect'
+import { LANGS, LANGUAGES, loadCatalog, translate, type Lang } from '../i18n/types'
 import { usePrefs } from '../state/prefs'
 import { Icon } from '../ui/Icon'
 
-function browserLang(): Lang | null {
-  const code = navigator.language.slice(0, 2).toLowerCase()
-  return (LANGS as readonly string[]).includes(code) ? (code as Lang) : null
-}
-
 /**
- * Offers the browser's language without redirecting (automatic redirects confuse search engines).
- * It goes away for good once the visitor picks a language or closes it.
+ * On a page of another language, offers the one the visitor picked before or, without a choice, the browser's.
+ * Only the root page redirects (index.html), so shared links open as they are. Closing it keeps this page's language.
  */
 export function LangHint() {
   const lang = usePrefs((s) => s.lang)
@@ -20,7 +16,7 @@ export function LangHint() {
   // Only after the saved preferences load: the prerendered page never carries it.
   const hydrated = usePrefs((s) => s.hydrated)
 
-  const suggested = hydrated && !preferredLang ? browserLang() : null
+  const suggested = hydrated ? (preferredLang ?? (matchLang(navigator.languages, LANGS) as Lang | null)) : null
   const offered = suggested === lang ? null : suggested
   const [ready, setReady] = useState<Lang | null>(null)
   useEffect(() => {
@@ -29,7 +25,7 @@ export function LangHint() {
   if (!offered || ready !== offered) return null
 
   return (
-    <div className="lang-hint" lang={offered}>
+    <div className="lang-hint" lang={LANGUAGES[offered].tag}>
       <div className="container lang-hint-row">
         <Icon name="globe" size={16} />
         <span>{translate(offered, 'ui.langHintText')}</span>

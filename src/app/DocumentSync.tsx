@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef } from 'react'
-import { HREFLANG, langFromPath, langPath, loadCatalog, siteRoot, translate } from '../i18n/types'
+import { LANGUAGES, langFromPath, langPath, loadCatalog, siteRoot, translate } from '../i18n/types'
 import { PrefsContext, usePrefs } from '../state/prefs'
 
 /** Mirrors the prefs store onto <html>, the title, the description and the URL. */
@@ -14,7 +14,7 @@ export function DocumentSync() {
   }, [theme])
 
   useEffect(() => {
-    document.documentElement.lang = HREFLANG[lang]
+    document.documentElement.lang = LANGUAGES[lang].tag
     document.title = translate(lang, 'meta.title')
     document.querySelector('meta[name="description"]')?.setAttribute('content', translate(lang, 'meta.description'))
 

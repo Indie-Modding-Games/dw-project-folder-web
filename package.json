@@ -8,7 +8,7 @@
     "dev": "vite",
     "sync:videos": "node scripts/sync-videos.mjs",
     "sync:release": "node scripts/sync-release.mjs",
-    "build": "node scripts/sync-videos.mjs && node scripts/sync-release.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/check-i18n.mjs && node scripts/sync-videos.mjs && node scripts/sync-release.mjs && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

@@ -22,6 +22,11 @@ body {
   overflow-wrap: break-word;
 }
 
+/* The root page while index.html asks for the visitor's country (a second at most). */
+html[data-finding-language] body {
+  visibility: hidden;
+}
+
 :lang(ja) body,
 html:lang(ja) body {
   word-break: auto-phrase;

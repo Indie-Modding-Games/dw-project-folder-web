@@ -12,7 +12,7 @@
     <meta name="description" content="Digimon Project Folder" />
     <!--seo:end-->
     <script>
-      // Before paint: hour of the hero picture and its preload, saved theme and, at the root, the language the visitor picked.
+      // Before paint: hour of the hero picture and its preload, saved theme and, at the root, the visitor's language.
       // Reads the store persisted by src/state/prefs.ts (PREFS_KEY).
       ;(function (html) {
         var root = '%BASE_URL%'
@@ -37,9 +37,29 @@
           }
           var path = location.pathname.replace(/index\.html$/, '')
           var atRoot = root.charAt(0) === '/' ? path === root : html.lang === 'es' && location.protocol !== 'file:'
-          if (atRoot && prefs.preferredLang && prefs.preferredLang !== 'es') {
-            location.replace(path + prefs.preferredLang + '/' + location.search + location.hash)
+          if (!atRoot) return
+          var goTo = function (lang) {
+            if (lang === 'es') html.removeAttribute('data-finding-language')
+            else location.replace(path + lang + '/' + location.search + location.hash)
           }
+          if (prefs.preferredLang) return goTo(prefs.preferredLang)
+          // Search engines read the root page as it is: Spanish.
+          if (!window.matchLang || /bot|crawl|spider|slurp|preview|externalhit|lighthouse/i.test(navigator.userAgent)) return
+          var browserLang = window.matchLang(navigator.languages || [navigator.language], window.siteLangs)
+          if (browserLang && browserLang !== 'en') return goTo(browserLang)
+          // Many people keep their browser in English: there the country decides. Cloudflare answers it on our own domain.
+          var goToCountry = function (country) { goTo(window.countryLang[country] || 'en') }
+          var known = sessionStorage.getItem('dwe-country')
+          if (known) return goToCountry(known)
+          html.setAttribute('data-finding-language', '')
+          fetch('/cdn-cgi/trace', { signal: AbortSignal.timeout(1000) })
+            .then(function (answer) { return answer.ok ? answer.text() : '' })
+            .then(function (text) {
+              var country = (/^loc=(\w\w)$/m.exec(text) || [])[1]
+              if (country) sessionStorage.setItem('dwe-country', country)
+              goToCountry(country)
+            })
+            .catch(function () { goToCountry() })
         } catch (e) {}
       })(document.documentElement)
     </script>

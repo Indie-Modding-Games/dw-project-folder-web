@@ -1,7 +1,37 @@
 import type { es } from './es'
 
-export const LANGS = ['es', 'en', 'pt', 'ja', 'zh', 'id', 'ko'] as const
-export type Lang = (typeof LANGS)[number]
+/** The languages of the game, in the order of the menus: folder, BCP 47 tag, own name and Open Graph locale. */
+export const LANGUAGES = {
+  es: { tag: 'es', name: 'Español', og: 'es_ES' },
+  en: { tag: 'en', name: 'English', og: 'en_US' },
+  pt: { tag: 'pt-BR', name: 'Português (Brasil)', og: 'pt_BR' },
+  'pt-pt': { tag: 'pt-PT', name: 'Português (Portugal)', og: 'pt_PT' },
+  ja: { tag: 'ja', name: '日本語', og: 'ja_JP' },
+  zh: { tag: 'zh-Hans', name: '简体中文', og: 'zh_CN' },
+  'zh-hant': { tag: 'zh-Hant', name: '繁體中文', og: 'zh_TW' },
+  ko: { tag: 'ko', name: '한국어', og: 'ko_KR' },
+  id: { tag: 'id', name: 'Bahasa Indonesia', og: 'id_ID' },
+  ms: { tag: 'ms', name: 'Bahasa Melayu', og: 'ms_MY' },
+  fil: { tag: 'fil', name: 'Filipino', og: 'tl_PH' },
+  vi: { tag: 'vi', name: 'Tiếng Việt', og: 'vi_VN' },
+  fr: { tag: 'fr', name: 'Français', og: 'fr_FR' },
+  de: { tag: 'de', name: 'Deutsch', og: 'de_DE' },
+  it: { tag: 'it', name: 'Italiano', og: 'it_IT' },
+  ca: { tag: 'ca', name: 'Català', og: 'ca_ES' },
+  nl: { tag: 'nl', name: 'Nederlands', og: 'nl_NL' },
+  pl: { tag: 'pl', name: 'Polski', og: 'pl_PL' },
+  ru: { tag: 'ru', name: 'Русский', og: 'ru_RU' },
+  uk: { tag: 'uk', name: 'Українська', og: 'uk_UA' },
+  sr: { tag: 'sr-Latn', name: 'Srpski', og: 'sr_RS' },
+  el: { tag: 'el', name: 'Ελληνικά', og: 'el_GR' },
+  tr: { tag: 'tr', name: 'Türkçe', og: 'tr_TR' },
+  sv: { tag: 'sv', name: 'Svenska', og: 'sv_SE' },
+  da: { tag: 'da', name: 'Dansk', og: 'da_DK' },
+  nb: { tag: 'nb', name: 'Norsk bokmål', og: 'nb_NO' },
+  fi: { tag: 'fi', name: 'Suomi', og: 'fi_FI' },
+} as const
+export type Lang = keyof typeof LANGUAGES
+export const LANGS = Object.keys(LANGUAGES) as Lang[]
 export type Catalog = typeof es
 
 /** Dotted paths to the texts (string) or the lists (string[]) of a catalogue. */
@@ -23,10 +53,30 @@ const loaders: Record<Lang, () => Promise<Catalog>> = {
   es: () => import('./es').then((m) => m.es),
   en: () => import('./en').then((m) => m.en),
   pt: () => import('./pt').then((m) => m.pt),
+  'pt-pt': () => import('./pt-pt').then((m) => m.ptPt),
   ja: () => import('./ja').then((m) => m.ja),
   zh: () => import('./zh').then((m) => m.zh),
-  id: () => import('./id').then((m) => m.id),
+  'zh-hant': () => import('./zh-hant').then((m) => m.zhHant),
   ko: () => import('./ko').then((m) => m.ko),
+  id: () => import('./id').then((m) => m.id),
+  ms: () => import('./ms').then((m) => m.ms),
+  fil: () => import('./fil').then((m) => m.fil),
+  vi: () => import('./vi').then((m) => m.vi),
+  fr: () => import('./fr').then((m) => m.fr),
+  de: () => import('./de').then((m) => m.de),
+  it: () => import('./it').then((m) => m.it),
+  ca: () => import('./ca').then((m) => m.ca),
+  nl: () => import('./nl').then((m) => m.nl),
+  pl: () => import('./pl').then((m) => m.pl),
+  ru: () => import('./ru').then((m) => m.ru),
+  uk: () => import('./uk').then((m) => m.uk),
+  sr: () => import('./sr').then((m) => m.sr),
+  el: () => import('./el').then((m) => m.el),
+  tr: () => import('./tr').then((m) => m.tr),
+  sv: () => import('./sv').then((m) => m.sv),
+  da: () => import('./da').then((m) => m.da),
+  nb: () => import('./nb').then((m) => m.nb),
+  fi: () => import('./fi').then((m) => m.fi),
 }
 
 const catalogs: Partial<Record<Lang, Catalog>> = {}
@@ -43,15 +93,8 @@ export interface I18n {
   tArr: (key: ListKey) => string[]
 }
 
-/** hreflang and og:locale of each language (the Chinese catalogue is simplified). */
-export const HREFLANG: Record<Lang, string> = {
-  es: 'es', en: 'en', pt: 'pt-BR', ja: 'ja', zh: 'zh-Hans', id: 'id', ko: 'ko',
-}
-export const OG_LOCALE: Record<Lang, string> = {
-  es: 'es_ES', en: 'en_US', pt: 'pt_BR', ja: 'ja_JP', zh: 'zh_CN', id: 'id_ID', ko: 'ko_KR',
-}
 
-const isLang = (text: string): text is Lang => (LANGS as readonly string[]).includes(text)
+const isLang = (text: string): text is Lang => Object.hasOwn(LANGUAGES, text)
 
 /** Folder of the page being shown, without the file name. */
 const folderOf = (pathname: string) => pathname.replace(/[^/]*$/, '')
