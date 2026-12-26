@@ -90,7 +90,7 @@ function ClosingCopy() {
         srcSet={`${logoSmall} 640w, ${logo} 1040w`}
         sizes={LOGO_SIZES}
         width={1040}
-        height={495}
+        height={516}
         alt={project.name}
         loading="lazy"
         decoding="async"

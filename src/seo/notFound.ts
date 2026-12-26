@@ -53,7 +53,7 @@ export function renderNotFound(): string {
   </head>
   <body>
     <main>
-      <img src="${logo}" alt="Digimon Project Folder" width="640" height="305" />
+      <img src="${logo}" alt="Digimon Project Folder" width="640" height="318" />
       ${blocks}
     </main>
     <script>

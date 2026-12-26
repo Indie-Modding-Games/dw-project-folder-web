@@ -40,7 +40,7 @@ export function SiteHeader() {
       </a>
       <div className="container header-row">
         <a className="brand" href="#top" onClick={closeMenu}>
-          <img src={logo} alt={project.name} width={88} height={42} />
+          <img src={logo} alt={project.name} width={88} height={44} />
         </a>
         <button
           type="button"
