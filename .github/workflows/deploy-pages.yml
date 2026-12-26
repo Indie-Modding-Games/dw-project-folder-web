@@ -6,7 +6,7 @@ on:
   # El feed público del canal se sincroniza en cada build; esto publica
   # los vídeos nuevos aunque no haya cambios en el código.
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 # Pages necesita estos permisos; el resto no recibe token de GITHUB_TOKEN con más.

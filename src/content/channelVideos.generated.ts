@@ -8,6 +8,16 @@ export interface ChannelVideo {
 /** Últimos vídeos públicos del canal (más recientes primero). */
 export const channelVideos: ChannelVideo[] = [
   {
+    "id": "RUED35kRJN8",
+    "title": "Digimon World ya permite agregar especies",
+    "publishedAt": "2026-12-25T23:27:26+00:00"
+  },
+  {
+    "id": "9dhswDFCL7I",
+    "title": "Hace rato puedes agregar CUALQUIER DIGIMON a Digimon World... 💀 | Project Folder",
+    "publishedAt": "2026-12-25T23:15:19+00:00"
+  },
+  {
     "id": "QRtjrthCqFE",
     "title": "Digimon World Project Folder Multiplayer co-op online testeo de bugs",
     "publishedAt": "2026-12-14T22:29:50+00:00"

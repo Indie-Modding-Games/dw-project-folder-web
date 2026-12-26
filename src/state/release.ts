@@ -20,7 +20,7 @@ export const useRelease = create<ReleaseState>()((set, get) => ({
     set({ status: 'loading' })
     try {
       const live = await fetchReleases()
-      set((s) => ({ releases: live.stable || live.testing ? live : s.releases, status: 'ready' }))
+      set((s) => ({ releases: live.launcher ? live : s.releases, status: 'ready' }))
     } catch {
       set({ status: 'error' })
     }

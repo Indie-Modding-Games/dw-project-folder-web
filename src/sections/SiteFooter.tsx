@@ -79,7 +79,7 @@ export function SiteFooter() {
 
 function ClosingCopy() {
   const { t } = useI18n()
-  const { version, isStable, downloads } = useLatestRelease()
+  const { launcher, downloads } = useLatestRelease()
   const visitor = usePlatform()
   const own = platforms.find((platform) => platform.id === visitor)
   const file = own ? downloads[own.id][0] : undefined
@@ -102,8 +102,8 @@ function ClosingCopy() {
         </Button>
         {visitor === 'unsupported' ? (
           <p>{t('downloads.phoneTitle')}</p>
-        ) : version ? (
-          <p>{t(isStable ? 'downloads.stable' : 'downloads.testingOnly', { version })}</p>
+        ) : launcher ? (
+          <p>Launcher {launcher}</p>
         ) : null}
         <Button href={links.discord} external variant="ghost" icon="discord">
           {t('community.discordCta')}

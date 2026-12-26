@@ -18,7 +18,7 @@ https://project-folder.com/
 
 - Homepage: https://project-folder.com/
 - Engine repository: https://github.com/Indie-Modding-Games/dw-engine
-- Engine documentation: https://indie-modding-games.github.io/dw-engine/
+- Engine documentation: https://docs.project-folder.com/
 - Releases (launcher builds): https://github.com/Indie-Modding-Games/dw-engine/releases
 - Site in other languages: /en/, /fr/, /de/, /ja/ and 22 more folders under the homepage (Spanish is the root); see sitemap.xml
 - Discord: https://discord.gg/MyJ2tMvZym

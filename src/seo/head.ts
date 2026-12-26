@@ -14,7 +14,7 @@ import { links } from '../content/links'
 import { releaseSnapshot } from '../content/release.generated'
 import { COUNTRY_LANG, matchLang } from '../i18n/detect'
 import { LANGS, LANGUAGES, langPath, translate, type Lang, type TextKey } from '../i18n/types'
-import { formatVersion, recommended } from '../state/releaseSource.ts'
+import { formatVersion } from '../state/releaseSource.ts'
 
 /** Public address. Canonical, hreflang, social and sitemap links always point here, wherever the copy is. */
 const SITE_BASE = '/'
@@ -36,7 +36,7 @@ const isPublic = import.meta.env.BASE_URL === SITE_BASE
 /** What the inline script of index.html needs to send a visitor of the root page to their language. */
 const languageData = `window.siteLangs = ${JSON.stringify(LANGS)}; window.countryLang = ${JSON.stringify(COUNTRY_LANG)}; window.matchLang = ${matchLang}`
 
-const release = recommended(releaseSnapshot)
+const release = releaseSnapshot.launcher
 
 export const pageUrl = (lang: Lang) => langPath(lang, SITE_URL)
 
@@ -73,7 +73,7 @@ function jsonLd(lang: Lang): string {
       applicationCategory: 'GameApplication',
       operatingSystem: 'Linux, Windows, macOS, Android',
       url: pageUrl(lang),
-      downloadUrl: release?.url ?? links.releases,
+      downloadUrl: release?.url ?? links.launcherReleases,
       ...(release ? { softwareVersion: formatVersion(release.tag) } : {}),
       isAccessibleForFree: true,
       description: t('meta.description'),
