@@ -36,7 +36,7 @@ export function DownloadPlatformCard({ platform, formats, version, featured }: D
           <span>{t('hero.ctaDownloadFor', { os: platform.name })}</span>
         </a>
       ) : (
-        <Button href={links.releases} external variant="ghost">
+        <Button href={links.launcherReleases} external variant="ghost">
           {t('downloads.allFiles')}
         </Button>
       )}
@@ -74,7 +74,7 @@ export function DownloadPlatformCard({ platform, formats, version, featured }: D
               ) : null}
             </dl>
             <p>
-              <ExternalLink href={links.releases}>{t('downloads.allFiles')}</ExternalLink>
+              <ExternalLink href={links.launcherReleases}>{t('downloads.allFiles')}</ExternalLink>
             </p>
           </>
         ) : null}
