@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { platforms, type PlatformId } from '../content/downloads'
 import { useRelease } from '../state/release'
-import { formatVersion, recommended, type ReleaseAsset } from '../state/releaseSource.ts'
+import { formatVersion, type ReleaseAsset } from '../state/releaseSource.ts'
 
 export interface ResolvedFormat {
   label: string
@@ -16,9 +16,6 @@ export interface LatestRelease {
   launcher: string | null
   /** Number of the game it installs. */
   version: string | null
-  isStable: boolean
-  /** Newest test build, when there is one newer than the stable release. */
-  testing: { version: string; url: string } | null
   /** Formats of each platform found in the release; empty means the release page is the fallback. */
   downloads: Record<PlatformId, ResolvedFormat[]>
 }
@@ -40,7 +37,7 @@ function resolve(assets: ReleaseAsset[]): Record<PlatformId, ResolvedFormat[]> {
   return Object.fromEntries(entries) as Record<PlatformId, ResolvedFormat[]>
 }
 
-/** The newest launcher and the game versions: the build snapshot first, the live GitHub answer after. */
+/** The newest launcher and the game version: the build snapshot first, the live GitHub answer after. */
 export function useLatestRelease(): LatestRelease {
   const releases = useRelease((s) => s.releases)
   const refresh = useRelease((s) => s.refresh)
@@ -50,13 +47,9 @@ export function useLatestRelease(): LatestRelease {
   }, [refresh])
 
   return useMemo(() => {
-    const offered = recommended(releases)
-    const { stable, testing } = releases
     return {
       launcher: releases.launcher ? formatVersion(releases.launcher.tag) : null,
-      version: offered ? formatVersion(offered.tag) : null,
-      isStable: stable !== null,
-      testing: stable && testing ? { version: formatVersion(testing.tag), url: testing.url } : null,
+      version: releases.game ? formatVersion(releases.game.tag) : null,
       downloads: resolve(releases.launcher?.assets ?? []),
     }
   }, [releases])

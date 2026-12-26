@@ -1,13 +1,12 @@
 import { Gallery } from '../components/Gallery'
-import { PictureButton } from '../components/PictureButton'
 import { PictureSwitcher } from '../components/PictureSwitcher'
 import { StatusBadge } from '../components/StatusBadge'
 import { statuses, type Status } from '../content/status'
-import { expansions, looks, smallerItems, titleHours, titleScreen, townHours, worldMap } from '../content/upcoming'
+import { expansions, smallerItems, townHours } from '../content/upcoming'
 import { useI18n } from '../i18n/context'
 import { SectionTitle } from '../ui/SectionTitle'
 
-const LEGEND: Status[] = ['testing', 'building', 'design']
+const LEGEND: Status[] = ['building', 'design']
 
 /** What is coming, told with pictures. Every item carries its real state. */
 export function NextSection() {
@@ -51,53 +50,6 @@ export function NextSection() {
             sizes="(min-width: 1200px) 1140px, 94vw"
           />
           <p className="art-note">{t('next.artNote')}</p>
-        </div>
-      </div>
-
-      <article className="world-map">
-        <PictureButton
-          className="world-map-picture"
-          picture={worldMap.picture}
-          sizes="(min-width: 700px) 100vw, 640px"
-          content={{ title: t(worldMap.titleKey), status: worldMap.status, pictures: [worldMap.picture] }}
-        />
-        <div className="container world-map-text">
-          <StatusBadge status={worldMap.status} />
-          <h3>{t(worldMap.titleKey)}</h3>
-          <p>{t(worldMap.bodyKey)}</p>
-          <p className="world-map-hint">{t('next.mapPan')}</p>
-        </div>
-      </article>
-
-      <div className="container">
-        <div className="looks">
-          <article className="look look-title">
-            <PictureSwitcher
-              title={t(titleScreen.titleKey)}
-              status={titleScreen.status}
-              options={titleHours}
-              sizes="(min-width: 1000px) 640px, 94vw"
-            />
-            <div className="look-text">
-              <StatusBadge status={titleScreen.status} />
-              <h3>{t(titleScreen.titleKey)}</h3>
-              <p>{t(titleScreen.bodyKey)}</p>
-            </div>
-          </article>
-          {looks.map(({ titleKey, bodyKey, status, picture }) => (
-            <article className="look" key={titleKey}>
-              <PictureButton
-                picture={picture}
-                sizes="(min-width: 1000px) 460px, 94vw"
-                content={{ title: t(titleKey), status, pictures: [picture] }}
-              />
-              <div className="look-text">
-                <StatusBadge status={status} />
-                <h3>{t(titleKey)}</h3>
-                <p>{t(bodyKey)}</p>
-              </div>
-            </article>
-          ))}
         </div>
 
         <h3 className="more-title">{t('next.moreTitle')}</h3>

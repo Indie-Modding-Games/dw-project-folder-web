@@ -1,7 +1,7 @@
 import { PictureButton } from '../components/PictureButton'
 import { PictureSwitcher } from '../components/PictureSwitcher'
 import { StatusBadge } from '../components/StatusBadge'
-import { launcherPicture, skins, storyPicture, todayFeatures } from '../content/today'
+import { iconsPicture, launcherPicture, skins, storyPicture, titleHours, todayFeatures, worldMapPicture } from '../content/today'
 import { useI18n } from '../i18n/context'
 import { LANGUAGES } from '../i18n/types'
 import { Icon } from '../ui/Icon'
@@ -9,7 +9,7 @@ import { IllustrationLabel } from '../ui/IllustrationLabel'
 import { PictureImage } from '../ui/PictureImage'
 import { SectionTitle } from '../ui/SectionTitle'
 
-/** What the stable release does today. */
+/** What the game already does. */
 export function TodaySection() {
   const { t } = useI18n()
   return (
@@ -65,6 +65,48 @@ export function TodaySection() {
             <div className="tile-text">
               <h3>{t('today.skinsTitle')}</h3>
               <p>{t('today.skinsBody')}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <article className="world-map">
+        <PictureButton
+          className="world-map-picture"
+          picture={worldMapPicture}
+          sizes="(min-width: 700px) 100vw, 640px"
+          content={{ title: t('today.mapTitle'), status: 'available', pictures: [worldMapPicture] }}
+        />
+        <div className="container world-map-text">
+          <h3>{t('today.mapTitle')}</h3>
+          <p>{t('today.mapBody')}</p>
+          <p className="world-map-hint">{t('today.mapPan')}</p>
+        </div>
+      </article>
+
+      <div className="container">
+        <div className="looks">
+          <article className="look look-title">
+            <PictureSwitcher
+              title={t('today.hoursTitle')}
+              status="available"
+              options={titleHours}
+              sizes="(min-width: 1000px) 720px, 94vw"
+            />
+            <div className="look-text">
+              <h3>{t('today.hoursTitle')}</h3>
+              <p>{t('today.hoursBody')}</p>
+            </div>
+          </article>
+          <article className="look look-icons">
+            <PictureButton
+              picture={iconsPicture}
+              sizes="(min-width: 1000px) 460px, 94vw"
+              content={{ title: t('today.iconsTitle'), status: 'available', pictures: [iconsPicture] }}
+            />
+            <div className="look-text">
+              <h3>{t('today.iconsTitle')}</h3>
+              <p>{t('today.iconsBody')}</p>
             </div>
           </article>
         </div>

@@ -6,7 +6,7 @@ export const links = {
   releases: 'https://github.com/indie-modding-games/dw-engine/releases',
   launcherReleases: 'https://github.com/Indie-Modding-Games/dw-launcher/releases',
   issues: 'https://github.com/indie-modding-games/dw-engine/issues',
-  // Se lee con /latest (la estable) y con la lista (las de prueba); ver state/releaseSource.ts.
+  // Se lee con /latest (la versión más nueva que no se ha retirado); ver state/releaseSource.ts.
   releaseApi: 'https://api.github.com/repos/Indie-Modding-Games/dw-engine/releases',
   launcherApi: 'https://api.github.com/repos/Indie-Modding-Games/dw-launcher/releases',
   docs: 'https://docs.project-folder.com/',

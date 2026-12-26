@@ -32,7 +32,7 @@ export const faqGroups: { titleKey: TextKey; items: FaqItem[] }[] = [
     items: [
       { id: 'faq-what', q: 'faq.whatQ', a: 'faq.whatA' },
       { id: 'faq-emulator', q: 'faq.emulatorQ', a: 'faq.emulatorA' },
-      { id: 'faq-channels', q: 'faq.channelsQ', a: 'faq.channelsA' },
+      { id: 'faq-channels', q: 'faq.updatesQ', a: 'faq.updatesA' },
       { id: 'faq-when', q: 'faq.whenQ', a: 'faq.whenA' },
     ],
   },

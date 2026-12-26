@@ -3,104 +3,55 @@ import type { ReleaseSet } from '../state/releaseSource.ts'
 
 export const releaseSnapshot: ReleaseSet = {
   "launcher": {
-    "tag": "v0.1.29",
-    "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/tag/v0.1.29",
-    "publishedAt": "2026-12-26T05:08:31Z",
+    "tag": "v0.1.31",
+    "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/tag/v0.1.31",
+    "publishedAt": "2026-12-26T20:10:06Z",
     "assets": [
       {
         "name": "dwe-launcher.app.tar.gz",
-        "size": 11960520,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher.app.tar.gz",
-        "digest": "sha256:7894e1c98f5003bde6f87b6d66321f75590cfd8e0203526dc7c10b1be52ee6bc"
+        "size": 12212374,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher.app.tar.gz",
+        "digest": "sha256:ed0be26938dcc99c99cfed4778cdd41802da129d00f49598d7b64f3e78c5ee06"
       },
       {
-        "name": "dwe-launcher_0.1.29_amd64.AppImage",
-        "size": 85199352,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_amd64.AppImage",
-        "digest": "sha256:ac7b6e8a29c2a48c6e97d4e9be498e24430cd17e9d03bfd646c04c96c359981e"
+        "name": "dwe-launcher_0.1.31_amd64.AppImage",
+        "size": 85309944,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_amd64.AppImage",
+        "digest": "sha256:04e96736020d43f78983f5d5da5ef23295edddc7c50741bee3daecf0f81b1701"
       },
       {
-        "name": "dwe-launcher_0.1.29_amd64.deb",
-        "size": 6730636,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_amd64.deb",
-        "digest": "sha256:fcf2dbe44eac26531ad3b7b39aa57f875d3f0c232fd09d72aa80d8f897a0b777"
+        "name": "dwe-launcher_0.1.31_amd64.deb",
+        "size": 6863318,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_amd64.deb",
+        "digest": "sha256:c7d774c820daaed131b4a73fa9bb8ea015da7c527586e18bb5e4d4ad9e54c504"
       },
       {
-        "name": "dwe-launcher_0.1.29_android-arm64.apk",
-        "size": 112878933,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_android-arm64.apk",
-        "digest": "sha256:eed641fb0a991695d2f7051b75f12a93309b0c04b438d5c75d22b87f3e27e4cd"
+        "name": "dwe-launcher_0.1.31_android-arm64.apk",
+        "size": 113134785,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_android-arm64.apk",
+        "digest": "sha256:3c3ca12e455739fd6bd1dfc667a0edf2cc872d621b1d8afa1028fd31f6212c9e"
       },
       {
-        "name": "dwe-launcher_0.1.29_android-x86_64.apk",
-        "size": 118159041,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_android-x86_64.apk",
-        "digest": "sha256:5c06a52a78c3d5bb2955bf408631cabce12412ca17689f23791be9a977456da8"
+        "name": "dwe-launcher_0.1.31_android-x86_64.apk",
+        "size": 118468437,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_android-x86_64.apk",
+        "digest": "sha256:3e66345d58ad2bbb8b2e4cc8e9c1681f9e3cea0f3e5d7064aea3c4e2f3707c61"
       },
       {
-        "name": "dwe-launcher_0.1.29_universal.dmg",
-        "size": 12091933,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_universal.dmg",
-        "digest": "sha256:a98d51c0abfd13868b1f38e8c4fbc559b9e242525104585d5e96b1a5b10f912c"
+        "name": "dwe-launcher_0.1.31_universal.dmg",
+        "size": 12346554,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_universal.dmg",
+        "digest": "sha256:5580d614bcd20195b725625831639c0b7365227dfca8110f6e75d4c343805077"
       },
       {
-        "name": "dwe-launcher_0.1.29_x64-setup.exe",
-        "size": 7270519,
-        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.29/dwe-launcher_0.1.29_x64-setup.exe",
-        "digest": "sha256:47d11943ee225bc7e9e1f0e1e624596eafd706fc6dc62ef625a7241663401d58"
+        "name": "dwe-launcher_0.1.31_x64-setup.exe",
+        "size": 7375903,
+        "url": "https://github.com/Indie-Modding-Games/dw-launcher/releases/download/v0.1.31/dwe-launcher_0.1.31_x64-setup.exe",
+        "digest": "sha256:c7faf6eb76a1d2e6016c8f8476642e4ffc360e373bc3162eb1d8b62d2c425f25"
       }
     ]
   },
-  "stable": {
-    "tag": "v0.1.0-beta.1182",
-    "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/tag/v0.1.0-beta.1182",
-    "publishedAt": "2026-12-19T17:24:17Z",
-    "assets": [
-      {
-        "name": "dwe-launcher.app.tar.gz",
-        "size": 10199833,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher.app.tar.gz",
-        "digest": "sha256:d514d792427c2c6f0434ee6ec72024d791d48be1af64d28466db6c6c548f3e94"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_amd64.AppImage",
-        "size": 84318712,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_amd64.AppImage",
-        "digest": "sha256:6c216b289035ce456ff01c7b1f2cf3bf1a4815d022ad8dd1f5a0e0af6f001e92"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_amd64.deb",
-        "size": 5855072,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_amd64.deb",
-        "digest": "sha256:73cc3402de2ed41c05191b49fded0a81823fbbe307ca934578a2b277d59dd5d6"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_android-arm64.apk",
-        "size": 76766714,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_android-arm64.apk",
-        "digest": "sha256:6b1224448d0c3cb01f54db475ab2745ddfef544727d8b63b63d4174ed2e0004f"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_android-x86_64.apk",
-        "size": 81870321,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_android-x86_64.apk",
-        "digest": "sha256:0af5b7c68f25a3f09476c05c0f095dcaf6a705f96d5d47ff4182adeda35122d4"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_universal.dmg",
-        "size": 10334082,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_universal.dmg",
-        "digest": "sha256:bee36431c0b4125c2fcca3f4be900c99ef623608af9355e7d83f5702e4b34b55"
-      },
-      {
-        "name": "dwe-launcher_0.1.28_x64-setup.exe",
-        "size": 6394758,
-        "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/download/v0.1.0-beta.1182/dwe-launcher_0.1.28_x64-setup.exe",
-        "digest": "sha256:75a667bef37f2474704f83b10ba695a509df25d5019041ef0ba724496c803ed6"
-      }
-    ]
-  },
-  "testing": {
+  "game": {
     "tag": "v0.9.0-preview.1210",
     "url": "https://github.com/Indie-Modding-Games/dw-engine/releases/tag/v0.9.0-preview.1210",
     "publishedAt": "2026-12-26T07:59:03Z",
