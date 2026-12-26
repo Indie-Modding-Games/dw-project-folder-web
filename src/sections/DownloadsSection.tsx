@@ -4,14 +4,13 @@ import { useLatestRelease } from '../hooks/useLatestRelease'
 import { usePlatform } from '../hooks/usePlatform'
 import { useI18n } from '../i18n/context'
 import { CopyButton } from '../ui/CopyButton'
-import { ExternalLink } from '../ui/ExternalLink'
 import { Icon } from '../ui/Icon'
 import { SectionTitle } from '../ui/SectionTitle'
 
 /** The visitor's system first; without a known system the four cards weigh the same. */
 export function DownloadsSection() {
   const { t } = useI18n()
-  const { launcher, version, isStable, testing, downloads } = useLatestRelease()
+  const { launcher, version, downloads } = useLatestRelease()
   const visitor = usePlatform()
   const own = platforms.find((platform) => platform.id === visitor)
   const others = platforms.filter((platform) => platform !== own)
@@ -69,13 +68,7 @@ export function DownloadsSection() {
 
         <div className="downloads-foot">
           <p>{t('downloads.note')}</p>
-          {version ? <p>{t(isStable ? 'downloads.stable' : 'downloads.testingOnly', { version })}</p> : null}
-          {testing ? (
-            <p>
-              <strong>{t('downloads.testingTitle')}</strong> {t('downloads.testingBody')}{' '}
-              <ExternalLink href={testing.url}>{t('downloads.testingCta', { version: testing.version })}</ExternalLink>
-            </p>
-          ) : null}
+          {version ? <p>{t('downloads.gameVersion', { version })}</p> : null}
         </div>
       </div>
     </section>

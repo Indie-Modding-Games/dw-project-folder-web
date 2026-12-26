@@ -1,9 +1,9 @@
 import type { TextKey } from '../i18n/types'
-import { illustration, picture, type Picture } from './pictures'
+import { illustration, type Picture } from './pictures'
 import type { Status } from './status'
 import type { PictureOption } from './today'
 
-/** Nothing in this file is in a stable release, so it is never `available`. */
+/** Nothing in this file is in the game yet, so it is never `available`. */
 export type UpcomingStatus = Exclude<Status, 'available'>
 
 export interface UpcomingItem {
@@ -71,41 +71,7 @@ export const townHours: PictureOption[] = [
   { labelKey: 'hours.night', icon: 'moon', picture: illustration('continent-water-village-night', 'pictures.waterVillageNight') },
 ]
 
-export const titleHours: PictureOption[] = [
-  { labelKey: 'hours.dawn', icon: 'sunrise', picture: illustration('title-dawn', 'pictures.titleDawn') },
-  { labelKey: 'hours.day', icon: 'sun', picture: illustration('title-day', 'pictures.titleDay') },
-  { labelKey: 'hours.sunset', icon: 'sunset', picture: illustration('title-sunset', 'pictures.titleSunset') },
-  { labelKey: 'hours.night', icon: 'moon', picture: illustration('title-night', 'pictures.titleNight') },
-]
-
-export const worldMap = {
-  titleKey: 'next.mapTitle',
-  bodyKey: 'next.mapBody',
-  status: 'testing',
-  picture: illustration('world-map', 'pictures.worldMap', 1600, 1000, 960),
-} as const
-
-export const titleScreen: UpcomingItem = { titleKey: 'next.hoursTitle', bodyKey: 'next.hoursBody', status: 'testing' }
-
-export const looks: (UpcomingItem & { picture: Picture })[] = [
-  {
-    titleKey: 'next.iconsTitle',
-    bodyKey: 'next.iconsBody',
-    status: 'testing',
-    picture: picture('icons', 'pictures.icons', 604, 340),
-  },
-  {
-    titleKey: 'next.launcherTitle',
-    bodyKey: 'next.launcherBody',
-    status: 'building',
-    picture: picture('launcher-new', 'pictures.launcherNew', 960, 540),
-  },
-]
-
 export const smallerItems: UpcomingItem[] = [
-  { titleKey: 'next.motionTitle', bodyKey: 'next.motionBody', status: 'testing' },
-  { titleKey: 'next.techniquesTitle', bodyKey: 'next.techniquesBody', status: 'testing' },
-  { titleKey: 'next.classicTitle', bodyKey: 'next.classicBody', status: 'testing' },
   { titleKey: 'next.togetherTitle', bodyKey: 'next.togetherBody', status: 'building' },
   { titleKey: 'next.baseMapsTitle', bodyKey: 'next.baseMapsBody', status: 'design' },
 ]

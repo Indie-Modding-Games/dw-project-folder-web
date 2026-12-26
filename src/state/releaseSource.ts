@@ -1,7 +1,7 @@
 import { links } from '../content/links.ts'
 
 /**
- * Which launcher the site offers and which game versions it names. The build script (scripts/sync-release.mjs, plain Node)
+ * Which launcher the site offers and which game version it names. The build script (scripts/sync-release.mjs, plain Node)
  * and the page at runtime share this file, so it keeps to erasable TypeScript and full imports.
  */
 
@@ -24,17 +24,14 @@ export interface ReleaseSnapshot {
 export interface ReleaseSet {
   /** The newest launcher, what every download button gives. */
   launcher: ReleaseSnapshot | null
-  /** Newest stable game; the launcher downloads it. */
-  stable: ReleaseSnapshot | null
-  /** Newest test build, only when it is newer than the stable release. */
-  testing: ReleaseSnapshot | null
+  /** The newest game, the one the launcher downloads. */
+  game: ReleaseSnapshot | null
 }
 
 interface GhRelease {
   tag_name: string
   html_url: string
   draft: boolean
-  prerelease: boolean
   published_at: string | null
   created_at: string
   assets: { name: string; size: number; browser_download_url: string; digest?: string | null }[]
@@ -58,7 +55,7 @@ function toSnapshot(release: GhRelease): ReleaseSnapshot {
   }
 }
 
-/** `/latest` is the newest release that is not a prerelease, or 404 while there is none. */
+/** `/latest` leaves out drafts and withdrawn versions (marked as prereleases); 404 while there is none. */
 async function getJson<T>(url: string, headers: Record<string, string>): Promise<T | null> {
   const res = await fetch(url, {
     headers: { Accept: 'application/vnd.github+json', ...headers },
@@ -69,22 +66,12 @@ async function getJson<T>(url: string, headers: Record<string, string>): Promise
 }
 
 export async function fetchReleases(headers: Record<string, string> = {}): Promise<ReleaseSet> {
-  const [launcher, latest, recent] = await Promise.all([
+  const [launcher, game] = await Promise.all([
     getJson<GhRelease>(`${links.launcherApi}/latest`, headers),
     getJson<GhRelease>(`${links.releaseApi}/latest`, headers),
-    getJson<GhRelease[]>(`${links.releaseApi}?per_page=5`, headers),
   ])
-  const stable = latest ? toSnapshot(latest) : null
-  const testing = (recent ?? [])
-    .filter((r) => r.prerelease && !r.draft)
-    .map(toSnapshot)
-    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0]
-  const isNewer = testing && (!stable || Date.parse(testing.publishedAt) > Date.parse(stable.publishedAt))
-  return { launcher: launcher ? toSnapshot(launcher) : null, stable, testing: isNewer ? testing : null }
+  return { launcher: launcher ? toSnapshot(launcher) : null, game: game ? toSnapshot(game) : null }
 }
-
-/** The game version to name: the stable one or, until there is one, the newest test build. */
-export const recommended = ({ stable, testing }: ReleaseSet): ReleaseSnapshot | null => stable ?? testing
 
 /** `v0.9.0-preview.1210` → `0.9.0.1210`, the number the launcher shows. */
 export function formatVersion(tag: string): string {

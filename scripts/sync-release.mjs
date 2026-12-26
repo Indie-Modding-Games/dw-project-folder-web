@@ -32,8 +32,8 @@ try {
     process.exit(0)
   }
   console.warn(`Warning: could not read the releases (${error.message}); writing an empty snapshot.`)
-  releases = { launcher: null, stable: null, testing: null }
+  releases = { launcher: null, game: null }
 }
 
 await writeFile(OUTPUT, render(releases), 'utf8')
-console.log(`Releases synced: launcher ${releases.launcher?.tag ?? 'none'}, stable ${releases.stable?.tag ?? 'none'}, testing ${releases.testing?.tag ?? 'none'}`)
+console.log(`Releases synced: launcher ${releases.launcher?.tag ?? 'none'}, game ${releases.game?.tag ?? 'none'}`)

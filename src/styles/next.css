@@ -90,6 +90,10 @@
   font-size: 0.9375rem;
 }
 
+.world-map {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
 .looks {
   display: grid;
   gap: 32px;
@@ -248,5 +252,25 @@
 
   .more-list {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 700px) {
+  .look-icons {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+  }
+
+  .look-icons > .picture-button {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .look-icons > .look-text {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
