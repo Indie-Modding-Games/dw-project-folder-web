@@ -26,7 +26,7 @@ export function HeroSection() {
           srcSet={`${logoSmall} 640w, ${logo} 1040w`}
           sizes={LOGO_SIZES}
           width={1040}
-          height={495}
+          height={516}
           alt={t('hero.logoAlt')}
           fetchPriority="high"
         />
