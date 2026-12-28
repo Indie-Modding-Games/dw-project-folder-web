@@ -21,7 +21,7 @@ const skin = (name: string, labelKey: TextKey, altKey: TextKey): PictureOption =
 /** The fourth style, the original one, is left out: its panel lets the disc's map show through. */
 export const skins: PictureOption[] = [
   skin('pixel', 'today.skinPixel', 'pictures.skinPixel'),
-  skin('modern', 'today.skinModern', 'pictures.skinModern'),
+  skin('ribbon', 'today.skinRibbon', 'pictures.skinRibbon'),
   skin('devvago', 'today.skinDevvago', 'pictures.skinDevvago'),
 ]
 
